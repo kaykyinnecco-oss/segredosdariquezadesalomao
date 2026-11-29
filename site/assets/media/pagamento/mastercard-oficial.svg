@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 3 26 17.3">
+  <!-- Mastercard acceptance symbol as supplied by the checkout provider. -->
+  <path fill="#EB001B" d="M14.636 19.273a7.636 7.636 0 1 0 0-15.273 7.636 7.636 0 0 0 0 15.273" style="fill:#eb001b;fill:color(display-p3 .9216 0 .1059);fill-opacity:1"/>
+  <path fill="#F79E1B" d="M23.364 19.273a7.636 7.636 0 1 0 0-15.273 7.636 7.636 0 0 0 0 15.273" style="fill:#f79e1b;fill:color(display-p3 .9686 .6196 .1059);fill-opacity:1"/>
+  <path fill="#FF5F00" d="M22.273 11.636c0-2.618-1.31-4.909-3.273-6.218-1.964 1.418-3.273 3.71-3.273 6.218 0 2.51 1.31 4.91 3.273 6.218 1.964-1.309 3.273-3.6 3.273-6.218" style="fill:#ff5f00;fill:color(display-p3 1 .3725 0);fill-opacity:1"/>
+</svg>

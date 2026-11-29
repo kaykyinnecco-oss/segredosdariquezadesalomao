@@ -57,11 +57,15 @@ window.SITE_CONFIG = {
       },
       {
         "name": "Visa",
-        "image": "assets/media/pagamento/visa.svg"
+        "image": "assets/media/pagamento/visa-oficial.png"
       },
       {
         "name": "Mastercard",
-        "image": "assets/media/pagamento/mastercard.svg"
+        "image": "assets/media/pagamento/mastercard-oficial.svg"
+      },
+      {
+        "name": "Elo",
+        "image": "assets/media/pagamento/elo-oficial.svg"
       }
     ],
     "deliveryTitle": "Como receber seu plano completo",
