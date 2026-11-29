@@ -104,12 +104,6 @@ window.SITE_CONFIG = {
       "imageAlt": "Casal compara no livro aberto os gastos recorrentes e o custo de uma compra parcelada."
     },
     {
-      "image": "assets/media/leitores/cotidiano-03.webp",
-      "width": 848,
-      "height": 1060,
-      "imageAlt": "Homem observa quatro segredos impressos e o livro encadernado sobre a mesa."
-    },
-    {
       "image": "assets/media/leitores/exemplar-5.webp",
       "width": 848,
       "height": 1060,
