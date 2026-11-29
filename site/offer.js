@@ -162,6 +162,7 @@
   const support = document.getElementById("faq-suporte").cloneNode(true);
   support.removeAttribute("id");
   support.classList.add("support-card-compact");
+  support.querySelector(".support-copy > span").textContent = "Nosso canal oficial de suporte";
   section.replaceChildren(card, support);
   document.getElementById("delivery-content").append(delivery);
 })();
