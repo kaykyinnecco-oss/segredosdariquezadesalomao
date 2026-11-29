@@ -394,7 +394,8 @@ main #amostra.edition-section,.urgency-section {padding-top:calc(var(--section-i
 .collection-card {padding-inline:var(--card-inset);padding-top:0;overflow:hidden;}
 .support-card-compact {margin-top:16px;}
 .collection-payments img {height:20px;object-fit:contain;}
-.collection-payments img[alt="Pix"] {width:20px;}
+.collection-payments {flex-wrap:wrap;}
+.collection-payments img[alt="Pix"] {width:146px;height:auto;margin:6px;border:0;}
 main :is(h1,h2,h3),main .edition-heading h1 {letter-spacing:-.01em;line-height:1.15;}
 
 @media(max-width:1023px) {

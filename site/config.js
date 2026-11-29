@@ -53,7 +53,7 @@ window.SITE_CONFIG = {
     "paymentMethods": [
       {
         "name": "Pix",
-        "image": "assets/media/pagamento/pix.svg?v=simbolo"
+        "image": "assets/media/pagamento/pix-horizontal.svg"
       },
       {
         "name": "Visa",
