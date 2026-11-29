@@ -43,7 +43,6 @@
 .collection-trust,.collection-guarantee,.collection-payments {display:flex;justify-content:center;align-items:center;gap:8px;}
 .collection-trust {flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:700;}
 .collection-guarantee img {width:32px;filter:grayscale(1);}
-.collection-payments img {width:34px;height:22px;object-fit:contain;}
 .help-inner {display:grid;gap:32px;}
 .guarantee-card,.faq-item {border:1px solid var(--line);background:white;border-radius:18px;}
 .guarantee-card {display:grid;grid-template-columns:75px 1fr;align-items:center;gap:16px;align-self:start;padding:20px;box-shadow:var(--shadow);}
@@ -125,7 +124,6 @@
 .collection-value {color:var(--deep);font-size:clamp(38px,5vw,52px);}
 .collection-price-label,.collection-trust {font-size:14px;}
 .collection-guarantee img,.guarantee-card img {filter:none;}
-.collection-payments img {width:40px;height:24px;}
 .closing .buy {min-height:58px;max-width:440px;}
 .closing h2 {font-size:clamp(30px,4.5vw,54px);}
 @media(max-width:767px) {
@@ -149,7 +147,6 @@
   .collection-trust {grid-area:trust;gap:5px 10px;margin:0;}
   .collection-guarantee,.collection-payments {gap:4px;}
   .collection-guarantee img {width:28px;}
-  .collection-payments img {width:34px;height:21px;}
 }
 @media(max-width:767px) and (max-height:700px) {
   #plano {padding-block:8px;}
@@ -393,9 +390,24 @@ main #amostra.edition-section,.urgency-section {padding-top:calc(var(--section-i
 #plano {padding-block:20px var(--section-inset);}
 .collection-card {padding-inline:var(--card-inset);padding-top:0;overflow:hidden;}
 .support-card-compact {margin-top:16px;}
-.collection-payments img {height:20px;object-fit:contain;}
-.collection-payments {flex-wrap:wrap;}
-.collection-payments img[alt="Pix"] {width:146px;height:auto;margin:6px;border:0;}
+/* Compact badges with each mark's intrinsic proportions intact. */
+.collection-payments {flex-wrap:wrap;gap:5px;margin:0;}
+.collection-payments > li {
+  box-sizing:border-box;display:grid;place-items:center;
+  width:48px;height:28px;border:1px solid var(--line);
+  border-radius:5px;background:#fff;
+}
+.collection-payments > li img {
+  display:block;width:38px;height:17px;object-fit:contain;
+  margin:0;border:0;border-radius:0;
+}
+.collection-payments > li img[alt="Mastercard"] {width:28px;}
+@media(max-width:767px) {
+  .collection-payments {gap:4px;}
+  .collection-payments > li {width:42px;height:25px;}
+  .collection-payments > li img {width:35px;height:15px;}
+  .collection-payments > li img[alt="Mastercard"] {width:24px;}
+}
 main :is(h1,h2,h3),main .edition-heading h1 {letter-spacing:-.01em;line-height:1.15;}
 
 @media(max-width:1023px) {
