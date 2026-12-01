@@ -92,16 +92,16 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
 .proof-block li {padding-inline:clamp(12px,2vw,32px);font-size:16px;line-height:1.25;font-weight:600;text-align:center;}
 .proof-block li + li {border-inline-start:1px solid #ffffff30;}
 .proof-block svg {flex:none;width:18px;height:18px;}
-.proof-block a {min-height:44px;color:inherit;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:3px;border-radius:4px;}
+.proof-block a {min-height:44px;color:inherit;text-decoration:none;border-radius:4px;}
 .proof-block a:focus-visible {outline:2px solid white;outline-offset:2px;}
 @media(max-width:767px) {
   main .proof-block {padding-block:8px;}
-  .proof-block ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100% - 16px,520px);}
-  .proof-block li,.proof-block a {flex-direction:column;gap:4px;}
+  .proof-block ul {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1.28fr);width:min(100% - 16px,520px);}
+  .proof-block li,.proof-block a {flex-direction:column;justify-content:flex-start;gap:4px;}
   .proof-block li {padding-inline:3px;font-size:14px;}
   .proof-block a {width:100%;}
   .proof-block svg {width:16px;height:16px;}
-  .proof-block span {text-wrap:balance;}
+  .proof-block li > span {text-wrap:balance;}
 }
 @media(min-width:768px){.edition-opening {padding-block:32px;gap:18px;}.edition-heading h1 {max-width:24em;font-size:clamp(36px,3.25vw,48px);}.edition-art {width:min(58vw,610px);}.edition-action .buy {max-width:420px;}}
   </style>
@@ -148,9 +148,9 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
     </div></section>
     <section class="proof-block" aria-label="Formato, acesso e suporte">
       <ul class="wrap">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>PDF digital e imprimível</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v5M3 5l8.5 6L20 5M13 16l1.5-1.5a2.5 2.5 0 0 1 3.5 0m-2 5-1 1a2.5 2.5 0 0 1-3.5-3.5l1.5-1.5M19 17l1.5-1.5A2.5 2.5 0 0 0 17 12l-1 1"/></svg><span>Link de acesso por e-mail</span></li>
-        <li><a href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg><span>Suporte oficial no WhatsApp</span></a></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Leia no celular ou imprima</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v5M3 5l8.5 6L20 5M13 16l1.5-1.5a2.5 2.5 0 0 1 3.5 0m-2 5-1 1a2.5 2.5 0 0 1-3.5-3.5l1.5-1.5M19 17l1.5-1.5A2.5 2.5 0 0 0 17 12l-1 1"/></svg><span>Acesso por e-mail</span></li>
+        <li><a href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg><span>Fale com o suporte oficial no&nbsp;WhatsApp</span></a></li>
       </ul>
     </section>
     <section id="leitura" class="edition-section"><div class="wrap"><h2>Veja como usar no dia a dia</h2><div id="usage-gallery" role="group" class="gallery-strip photos" aria-label="Fotos do material em uso"></div></div></section>
