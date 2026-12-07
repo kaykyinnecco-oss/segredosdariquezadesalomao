@@ -19,7 +19,7 @@
     };
   }
 
-  function loadPixel() {
+  function initializePixelQueue() {
     if (window.fbq) return;
     function fbq() {
       if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
@@ -31,18 +31,27 @@
     fbq.queue = [];
     window.fbq = fbq;
     window._fbq = window._fbq || fbq;
+  }
+
+  let sdkRequested = false;
+  function requestPixelSdk() {
+    if (sdkRequested || !window.fbq || window.fbq.callMethod) return;
+    sdkRequested = true;
     const script = document.createElement("script");
     script.async = true;
+    script.fetchPriority = "low";
     script.src = "https://connect.facebook.net/en_US/fbevents.js";
     document.head.append(script);
   }
 
   if (/^\d+$/.test(pixelId)) {
-    loadPixel();
+    initializePixelQueue();
     window.fbq("set", "autoConfig", false, pixelId);
     window.fbq("init", pixelId);
     window.fbq("trackSingle", pixelId, "PageView");
     window.fbq("trackSingle", pixelId, "ViewContent", productData());
+    if (document.readyState === "complete") requestPixelSdk();
+    else window.addEventListener("load", requestPixelSdk, { once:true });
   }
 
   const dock = document.getElementById("purchase-dock");
@@ -92,6 +101,7 @@
     }
     try {
       if (pixelId && window.fbq) {
+        requestPixelSdk();
         window.fbq("trackSingle", pixelId, "InitiateCheckout", { ...productData(), num_items: 1 });
       }
     } finally {

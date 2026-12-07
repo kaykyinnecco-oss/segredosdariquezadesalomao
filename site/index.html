@@ -8,9 +8,409 @@
   <meta property="og:title" content="Os Segredos da Riqueza de Salomão | Coleção Salomão">
   <meta property="og:description" content="A Biblioteca da Sabedoria Financeira com 80 segredos ilustrados em PDF.">
   <title>Os Segredos da Riqueza de Salomão | Coleção Salomão</title>
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/media/conjunto-salomao-580.avif 580w, assets/media/conjunto-salomao-800.avif 800w, assets/media/conjunto-salomao-1200.avif 1200w" imagesizes="(min-width:768px) 610px, 96vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/media/conjunto-salomao-580.avif 580w, assets/media/conjunto-salomao-700.avif 700w, assets/media/conjunto-salomao-800.avif 800w, assets/media/conjunto-salomao-1200.avif 1200w" imagesizes="(min-width:768px) 610px, 96vw" fetchpriority="high">
   <link rel="icon" type="image/webp" href="assets/media/marca.webp">
-  <link rel="stylesheet" href="edicao.css?v=produto-real">
+  <style>
+/* As mesmas superfícies, margens e pesos acompanham a leitura até o checkout. */
+.edition-section {padding-block:clamp(40px,6vw,80px);}
+.edition-section h2 {margin-bottom:22px;}
+.edition-section h3 {font-size:clamp(21px,2.4vw,32px);}
+#amostra {background:white;}
+.sample-card {display:grid;gap:16px;width:min(100%,440px);margin:auto;padding:18px 18px 24px;border:1px solid var(--line);background:#fff;border-radius:28px;box-shadow:var(--shadow);}
+#amostra .wrap {max-width:440px;}
+.sample-benefits {display:grid;gap:7px;list-style:none;padding:0;}
+.sample-benefits li {display:flex;align-items:baseline;gap:9px;font-size:15px;line-height:1.35;}
+.sample-benefits .icon {align-self:flex-start;flex:none;width:15px;height:20px;stroke-width:3;color:var(--green);}
+.sample-link {text-decoration:none;text-align:center;}
+@media(prefers-reduced-motion:no-preference) {
+  html:has(#bonus:target) {scroll-behavior:smooth;}
+}
+#entrega,#feedback,.help {background:var(--wash);}
+.collection-steps {display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;}
+.collection-steps li {display:grid;grid-template-columns:50px 1fr;gap:16px;align-items:center;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;}
+.collection-steps p {margin-top:4px;}
+.collection-step-mark {position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:var(--green);background:var(--pale);}
+.collection-step-mark svg,.collection-includes svg {fill:currentColor;stroke:none;}
+.collection-step-mark svg {width:27px;height:27px;}
+.collection-step-number {position:absolute;bottom:-4px;right:-4px;width:18px;border-radius:100%;font:750 11px/18px system-ui,sans-serif;text-align:center;color:white;background:var(--green);}
+.bonuses,.closing,.footer {background:var(--deep);color:white;}
+.bonuses h2,.closing h2 {color:white;}
+#bonus-list {display:grid;gap:14px;}
+.bonus {display:grid;grid-template-columns:minmax(84px,.72fr) minmax(0,1.28fr);align-items:center;gap:14px;border-radius:22px;border:1px solid #e4ebe6;padding:18px 16px;background:white;color:var(--body);box-shadow:0 12px 30px #051c1647;}
+.bonus-art img {width:min(100%,174px);margin:auto;aspect-ratio:520/696;object-fit:contain;}
+.bonus .eyebrow {display:inline-block;margin-bottom:9px;padding:4px 9px;border-radius:50px;color:var(--green);background:var(--pale);font-size:13px;font-weight:750;}
+.bonus h3 {color:var(--ink);margin-bottom:10px;}
+#plano {padding:32px max(16px,4.5vw);background:#f5f7f6;}
+.collection-card {position:relative;width:min(100%,840px);margin:auto;padding:22px 18px 16px;background:#fff;border:1px solid #b7cec0;border-radius:24px;box-shadow:0 3px 8px #173b2310,0 18px 42px -19px #122d244a;text-align:center;}
+.collection-badge {display:inline-block;padding:4px 11px;border-radius:40px;background:var(--pale);color:var(--green);font-weight:750;font-size:13px;}
+.collection-covers {max-width:135px;margin:10px auto 4px;}
+.collection-covers img {max-height:112px;object-fit:contain;}
+.collection-title {font-size:clamp(22px,3.2vw,38px);}
+.collection-includes,.collection-payments {list-style:none;padding:0;}
+.collection-includes {margin-top:12px;text-align:left;}
+.collection-includes li {display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.27;}
+.collection-includes svg {color:var(--green);flex:none;width:21px;height:21px;}
+.collection-price {display:flex;align-items:baseline;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0;}
+.collection-value {color:var(--green);font-size:clamp(30px,4vw,44px);letter-spacing:-.05em;line-height:1;font-weight:800;}
+.collection-trust,.collection-guarantee,.collection-payments {display:flex;justify-content:center;align-items:center;gap:8px;}
+.collection-trust {flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:700;}
+.collection-guarantee img {width:32px;filter:grayscale(1);}
+.help-inner {display:grid;gap:32px;}
+.guarantee-card,.faq-item {border:1px solid var(--line);background:white;border-radius:18px;}
+.guarantee-card {display:grid;grid-template-columns:75px 1fr;align-items:center;gap:16px;align-self:start;padding:20px;box-shadow:var(--shadow);}
+.guarantee-card img {filter:grayscale(1);}
+.guarantee-card h2 {font-size:clamp(23px,2.8vw,33px);margin-bottom:8px;}
+.faq-item+.faq-item {margin-top:8px;}
+.faq-item summary {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;min-height:48px;list-style:none;font-weight:700;color:var(--ink);}
+.faq-item summary::-webkit-details-marker {display:none;}
+.faq-item summary::after {content:"+";font-size:21px;color:var(--green);}
+.faq-item[open] summary::after {content:"−";}
+.faq-item p {padding:0 16px 16px;}
+.closing {text-align:center;}
+.closing h2 {max-width:22em;margin:0 auto 18px;}
+.closing .buy {max-width:390px;background:white;color:var(--deep);}
+.closing .pay-note,.footer p {color:#d5e4db;}
+.footer {padding:24px 0;border-top:1px solid #436353;}
+.footer-inner {display:grid;gap:12px;align-items:center;}
+.footer a,.footer button {display:inline-flex;align-items:center;min-height:48px;color:white;cursor:pointer;}
+.footer .brand {font-size:20px;font-weight:750;text-decoration:none;}
+#purchase-dock {position:fixed;bottom:0;inset-inline:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:16px;background:#fff;box-shadow:0 -6px 22px #0e352213;border-top:1px solid var(--line);padding:8px 16px max(8px,env(safe-area-inset-bottom));}
+#purchase-dock small {display:block;}
+#purchase-dock .buy {max-width:260px;}
+.notice {position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:6;width:min(90%,460px);padding:16px;background:#223e32;color:#fff;border-radius:12px;text-align:center;}
+.close {position:absolute;right:6px;top:6px;}
+@media(min-width:768px) {
+  .collection-steps {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .collection-steps li {grid-template-columns:1fr;align-content:start;align-items:start;}
+  #bonus-list {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #plano {padding-block:64px;}
+  .collection-card {display:grid;grid-template-columns:.85fr 1.15fr;grid-template-areas:"badge badge" "art title" "art list" "art price" "art buy" "art note" "art trust";align-items:center;gap:8px 24px;padding:32px;}
+  .collection-badge {grid-area:badge;justify-self:center;}
+  .collection-title {grid-area:title;}
+  .collection-covers {grid-area:art;width:100%;max-width:none;margin:0;}
+  .collection-covers img {max-height:none;}
+  .collection-includes {grid-area:list;margin:0;}
+  .collection-price {grid-area:price;}
+  .collection-cta {grid-area:buy;}
+  .collection-card .pay-note {grid-area:note;margin:0;}
+  .collection-trust {grid-area:trust;}
+  .help-inner {grid-template-columns:.8fr 1.2fr;}
+  .footer-inner {grid-template-columns:1fr auto;}
+}
+
+/* Componentes da oferta de lançamento */
+.buy,.closing .buy {background:#0FA04B;color:white;font-size:19px;font-weight:750;}
+.collection-steps li {color:var(--deep);box-shadow:var(--shadow);}
+.collection-step-mark {color:var(--deep);background:white;border:1px solid var(--line);box-shadow:0 2px 4px #1234220a,0 5px 12px -5px #173e2c38;}
+.collection-step-number {background:white;color:var(--deep);border:1px solid var(--line);}
+.bonus .eyebrow {background:none;border:0;border-radius:0;padding:0;text-shadow:0 1px 2px #14372330;}
+.urgency-section {padding:28px max(16px,4.5vw) 0;background:#f5f7f6;}
+.urgency-card {position:relative;isolation:isolate;overflow:hidden;max-width:840px;margin:auto;text-align:center;border-radius:16px;background:linear-gradient(125deg,#691b30,#9f2134 66%,#7b1729);color:#fff;padding:12px 10px;box-shadow:0 6px 20px #75172824;}
+.urgency-card h2 {display:flex;align-items:center;justify-content:center;gap:8px;color:inherit;font-size:clamp(14px,3.8vw,18px);letter-spacing:0;}
+.digits {display:flex;gap:9px;align-items:start;justify-content:center;margin:5px 0 0;}
+.time-unit {display:grid;gap:3px;width:58px;}
+.time-unit b,.colon {font-variant-numeric:tabular-nums;}
+.time-unit b {font-size:26px;line-height:1.15;}
+.time-unit small {font-size:14px;line-height:1;}
+.colon {font-size:24px;}
+.urgency-card::after {content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff16 50%,transparent 70%);animation:gloss 5s ease-in-out infinite;}
+@keyframes gloss {0%,55%{transform:translateX(-100%);opacity:0}70%{opacity:.9}100%{transform:translateX(100%);opacity:0}}
+.urgency-card .digits {animation:breathe 3s ease-in-out infinite;}
+@keyframes breathe {50% {transform:scale(1.015)}}
+#plano {padding-top:20px;}
+.collection-card {border:3px solid #0FA04B;overflow:hidden;}
+.collection-badge {background:#0FA04B;color:white;font-size:19px;line-height:1.2;font-weight:750;border-radius:12px;padding:7px 12px;}
+.collection-includes li {padding-block:5px;}
+.collection-includes svg:has(use) {fill:none;stroke:currentColor;stroke-width:2;}
+.collection-price {display:grid;gap:3px;}
+.collection-previous {font-size:15px;color:var(--muted);}
+.current-price {color:var(--deep);font-size:24px;}
+.collection-value {color:var(--deep);font-size:clamp(38px,5vw,52px);}
+.collection-price-label,.collection-trust {font-size:14px;}
+.collection-guarantee img,.guarantee-card img {filter:none;}
+.closing .buy {min-height:58px;max-width:440px;}
+.closing h2 {font-size:clamp(30px,4.5vw,54px);}
+@media(max-width:767px) {
+  #plano {padding:16px 12px 24px;}
+  .collection-card {
+    display:grid;
+    grid-template-columns:clamp(88px,26vw,126px) minmax(0,1fr);
+    grid-template-areas:"badge badge" "art title" "items items" "price price" "buy buy" "note note" "trust trust";
+    gap:8px;align-items:center;padding:24px 14px 14px;overflow:visible;
+  }
+  .collection-covers {grid-area:art;justify-self:start;margin:6px 0;width:100%;max-width:none;}
+  .collection-covers img {max-height:none;}
+  .collection-title {grid-area:title;text-align:left;margin:0 0 0 2px;font-size:clamp(16px,4.5vw,22px);}
+  .collection-includes {grid-area:items;margin:10px 0 0;}
+  .collection-includes li {gap:8px;padding:5px 0;font-size:15px;}
+  .collection-price {grid-area:price;gap:2px 12px;grid-template-columns:auto auto;
+    align-items:center;margin:4px 0;}
+  .collection-price-label {grid-column:1/-1;}
+  .collection-cta {grid-area:buy;padding:10px 8px;line-height:1.2;}
+  .collection-card .pay-note {grid-area:note;font-size:14px;margin:0;}
+  .collection-trust {grid-area:trust;gap:5px 10px;margin:0;}
+  .collection-guarantee,.collection-payments {gap:4px;}
+  .collection-guarantee img {width:28px;}
+}
+@media(max-width:767px) and (max-height:700px) {
+  #plano {padding-block:8px;}
+  .collection-card {gap:6px;padding:20px 12px 10px;}
+  .collection-includes li {padding-block:3px;}
+}
+@media(prefers-reduced-motion:reduce){.urgency-card::after,.urgency-card .digits{animation:none;}.urgency-card::after{opacity:0;}}
+
+.launch-dot {display:inline-block;margin-inline:.32em;vertical-align:.04em;}
+.buy[data-buy] {overflow:hidden;isolation:isolate;white-space:nowrap;min-height:52px;background:#0FA04B;}
+@media(prefers-reduced-motion:no-preference) {
+  .buy:is([data-buy],.sample-link) {animation:purchase-pulse 4.4s ease-in-out infinite;}
+  .buy:is([data-buy],.sample-link)::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(108deg,transparent 36%,#ffffff30 50%,transparent 64%);
+    animation:purchase-shine 4.4s ease-in-out infinite;
+  }
+  @keyframes purchase-pulse {0%,100%{box-shadow:0 2px 0 #0a422c,0 0 0 0 #0fa04b24} 65%{box-shadow:0 2px 0 #0a422c,0 0 0 5px #0fa04b06}}
+  @keyframes purchase-shine {0%,48%{transform:translateX(-100%)} 80%,100%{transform:translateX(100%)}}
+}
+
+.gallery-strip {
+  --frame-height:260px;
+  --frame-gap:clamp(10px,1.4vw,20px);
+  overflow:hidden;padding-block:4px 12px;min-height:calc(var(--frame-height) + 16px);
+}
+.gallery-strip.prints {--frame-height:400px;}
+@media(min-width:768px) {
+  .gallery-strip {--frame-height:320px;}
+  .gallery-strip.prints {--frame-height:480px;}
+}
+.gallery-track,.gallery-group {display:flex;width:max-content;}
+.gallery-group {gap:var(--frame-gap);padding-right:var(--frame-gap);}
+.gallery-group img {
+  width:auto;height:var(--frame-height);max-width:none;flex:none;object-fit:contain;
+  border-radius:12px;background:#e9edeb;box-shadow:0 3px 9px #142b211a;
+}
+#usage-gallery .gallery-group img {border-radius:16px;}
+.gallery-track {animation:gallery-travel var(--travel-time) linear infinite;animation-play-state:paused;}
+.in-view .gallery-track {animation-play-state:running;}
+@keyframes gallery-travel {to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce) {
+  .gallery-strip {overflow-x:auto;scroll-snap-type:x proximity;}
+  .gallery-track {animation:none;}
+  .gallery-group img {scroll-snap-align:start;}
+  .gallery-group[aria-hidden] {display:none;}
+}
+
+.collection-card {--card-inset:32px;}
+.collection-badge {
+  justify-self:stretch;width:auto;margin:calc(-1 * var(--card-inset)) calc(-1 * var(--card-inset)) 4px;
+  grid-area:badge; margin-block:0 4px; border-radius:0;padding:7px 10px;font-size:12.5px;line-height:1.2;white-space:nowrap;
+}
+@media(max-width:767px) {
+  .urgency-section {padding:20px 12px 0;}
+  .urgency-card {padding:8px 6px;}
+  .urgency-card h2 {font-size:13px;gap:6px;}
+  .digits {align-items:baseline;gap:6px;margin-top:3px;}
+  .time-unit {display:flex;align-items:baseline;justify-content:center;gap:3px;width:auto;}
+  .time-unit b {font-size:23px;}
+  .time-unit small {font-size:12px;}
+  .colon {font-size:18px;line-height:1;}
+  #plano {padding-top:24px;}
+
+  .edition-section h2 {font-size:25px;}
+  .edition-section h3 {font-size:20px;}
+  .closing h2 {font-size:28px;}
+  .guarantee-card h2 {font-size:22px;}
+  .collection-step-mark svg {width:24px;height:24px;}
+}
+
+
+
+.edition-art .edition-kit img {aspect-ratio:auto 580/336;}
+@media (max-width:767px) {
+  .collection-card {grid-template-columns:minmax(0, 44%) minmax(0,1fr);}
+}
+
+@media (max-width:767px) {
+  :root {
+    --mobile-body:15px;
+    --mobile-heading:clamp(22px,5.75vw,25px);
+    --mobile-subheading:clamp(18px,4.7vw,20px);
+    --mobile-note:13px;
+    --mobile-section:clamp(32px,8vw,36px);
+    --mobile-card:16px;
+    --mobile-gap:12px;
+  }
+  .edition-hero .edition-opening {row-gap:20px;}
+  .edition-hero .edition-deck {font-size:var(--mobile-body);line-height:1.48;margin-bottom:16px;}
+  .edition-hero .edition-action .buy {min-height:52px;padding:11px 13px;font-size:18px;}
+  main .proof-block {padding-block:12px;}
+  main .proof-block blockquote {font-size:16px;line-height:1.32;}
+  main .proof-block figcaption {font-size:var(--mobile-note);line-height:1.35;}
+  .edition-section,#amostra.edition-section {padding-block:var(--mobile-section);}
+  .edition-section h2 {font-size:var(--mobile-heading);line-height:1.16;margin-bottom:16px;}
+  .edition-section h3 {font-size:var(--mobile-subheading);line-height:1.15;}
+
+  #amostra .sample-intro {padding:var(--mobile-card);}
+  #amostra .sample-card {row-gap:16px;}
+  .edition-section :is(.sample-benefits li,.sample-intro p:last-child,.bonus p:not(.eyebrow),.collection-steps p,.guarantee-card p,.faq-item p) {font-size:var(--mobile-body);line-height:1.48;}
+  .collection-steps li,.bonus,.guarantee-card {padding:var(--mobile-card);gap:var(--mobile-gap);}
+  #bonus-list,.collection-steps {gap:var(--mobile-gap);}
+  .bonus .eyebrow {margin-bottom:6px;}
+  .guarantee-card h2 {margin-bottom:6px;}
+  .help-inner {gap:26px;}
+  .faq-item summary {font-size:16px;line-height:1.4;}
+  .collection-includes li {line-height:1.4;padding-block:5px;}
+  .collection-card .pay-note,.collection-trust {font-size:var(--mobile-note);line-height:1.4;}
+  .closing h2 {font-size:var(--mobile-heading);}
+}
+@media (max-width:767px) and (max-height:690px) {
+  .edition-hero .edition-opening {row-gap:13px;padding-block:12px 16px;}
+}
+
+@media (max-width:767px) {
+  #purchase-dock {
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    width:calc(100% - 24px);
+    max-width:420px;
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr);
+    gap:10px;
+    padding:6px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:0 2px 6px #102c2010,0 6px 22px #102c2025;
+  }
+  #purchase-dock > div {padding-inline:8px 10px;border-right:1px solid var(--line);white-space:nowrap;}
+  #purchase-dock strong {font-size:18px;line-height:1.2;color:var(--deep);}
+  #purchase-dock small {font-size:12px;line-height:1.35;color:var(--muted);}
+  #purchase-dock .buy {min-height:52px;max-width:none;padding:8px;font-size:16px;line-height:1.2;white-space:nowrap;}
+}
+
+@media (max-width:767px) {
+  .footer {padding-bottom:calc(var(--dock-height,66px) + env(safe-area-inset-bottom,0px));}
+}
+
+
+
+.support-card {
+  display:flex; align-items:center; gap:12px;
+  width:min(100%,420px); margin-top:14px; padding:14px 16px;
+  border:1px solid #e6e8e6; border-radius:16px; background:white;
+  box-shadow:0 14px 28px -14px rgba(15,61,46,.35),0 2px 6px rgba(0,0,0,.06);
+  color:#0f3d2e; text-decoration:none; text-align:left;
+}
+.support-card svg {
+  flex:none; width:48px; height:48px; padding:10px;
+  color:white; background:#25d366; border-radius:50%; box-shadow:0 3px 8px #19563422;
+}
+.support-copy {display:grid;gap:2px;font-size:13px;font-weight:400;line-height:1.35;color:#414b46;}
+.support-copy strong {color:#0f3d2e;font-size:15px;font-weight:700;}
+.support-arrow {margin-inline-start:auto;font-size:19px;color:var(--green);}
+.support-card-compact {width:min(100%,440px);margin:18px auto 0;padding-block:10px;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .support-card,.support-arrow {transition:transform .2s ease,box-shadow .2s ease;}
+  .support-card:is(:hover,:focus-visible) {transform:translateY(-2px);box-shadow:0 16px 32px -14px #0f3d2e66,0 3px 8px #0001;}
+  .support-card:is(:hover,:focus-visible) .support-arrow {transform:translateX(3px);}
+}
+@media (max-width:767px) {
+  .support-card {gap:10px;padding:14px;}
+  .support-card svg {width:42px;height:42px;padding:8px;}
+  .support-card-compact {padding:11px 14px;}
+  .support-card-compact svg {width:40px;height:40px;padding:7px;}
+  .support-card-compact .support-copy {font-size:12.5px;}
+  .support-card-compact strong {font-size:14px;}
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference) {
+  .support-card:active {transform:scale(.98);}
+}
+
+/* Cada seção contribui com metade do intervalo entre os conteúdos. */
+:root {--section-inset:36px;}
+@media(max-width:767px) {
+  :root {--section-inset:20px;}
+  .collection-card {--card-inset:14px;}
+}
+main .edition-section, main #amostra.edition-section {padding-block:var(--section-inset);}
+main :is(#leitura,#feedback) {padding-block:calc(var(--section-inset) - 4px);}
+main #amostra.edition-section,.urgency-section {padding-top:calc(var(--section-inset) - 12px);}
+#plano {padding-block:20px var(--section-inset);}
+.collection-card {padding-inline:var(--card-inset);padding-top:0;overflow:hidden;}
+.support-card-compact {margin-top:16px;}
+/* Compact badges with each mark's intrinsic proportions intact. */
+.collection-payments {flex-wrap:wrap;gap:5px;margin:0;}
+.collection-payments > li {
+  box-sizing:border-box;display:grid;place-items:center;
+  width:48px;height:28px;border:1px solid var(--line);
+  border-radius:5px;background:#fff;
+}
+.collection-payments > li img {
+  display:block;width:38px;height:17px;object-fit:contain;
+  margin:0;border:0;border-radius:0;
+}
+.collection-payments > li img[alt="Mastercard"] {width:28px;}
+@media(max-width:767px) {
+  .collection-payments {gap:4px;}
+  .collection-payments > li {width:42px;height:25px;}
+  .collection-payments > li img {width:35px;height:15px;}
+  .collection-payments > li img[alt="Mastercard"] {width:24px;}
+}
+main :is(h1,h2,h3),main .edition-heading h1 {letter-spacing:-.01em;line-height:1.15;}
+
+@media(max-width:1023px) {
+  #amostra .sample-intro {padding:12px 16px 8px;}
+}
+@media(min-width:768px) {
+  .footer {padding-bottom:var(--dock-height,calc(69px + env(safe-area-inset-bottom,0px)));}
+}
+
+/* Formato de compra e contato compartilhado pelo topo e encerramento. */
+a.buy {text-decoration:none;}
+.sealed-action {display:flex;align-items:center;justify-content:center;gap:10px;max-width:450px;margin-inline:auto;}
+.sealed-action .buy {flex:1;min-width:0;}
+.cta-seal {width:46px;height:46px;object-fit:contain;}
+.team-contact {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 8px;color:var(--deep);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px;}
+.team-contact svg {width:18px;height:18px;}
+.closing .team-contact {color:white;}
+.edition-hero .edition-art img {aspect-ratio:580/336;}
+.edition-hero .edition-heading h1 {max-width:24ch;margin-inline:auto;font-size:clamp(26px,6.6vw,36px);letter-spacing:-.01em;line-height:1.12;}
+.edition-hero .hero-trust {color:var(--muted);}
+.edition-hero .edition-opening {row-gap:15px;}
+@media(min-width:840px) {
+  .edition-hero .edition-opening {grid-template-columns:1fr 1.08fr;grid-template-areas:"intro art" "action art";justify-items:start;text-align:left;align-content:center;gap:20px 36px;padding-block:clamp(44px,5vw,74px);}
+  .edition-hero .edition-heading h1 {font-size:clamp(35px,3.6vw,52px);margin:0;text-align:left;}
+  .edition-hero .edition-art {width:100%;align-self:center;}
+  .edition-hero .edition-deck {max-width:43ch;margin:0 0 18px;}
+  .edition-hero .sealed-action {margin-left:0;}
+  .edition-hero .hero-assurance {justify-content:flex-start;}
+  .edition-hero .team-contact {padding-inline:0;}
+}
+#bonus.bonuses {background:#f1f5f0;color:var(--ink);}
+#bonus .wrap {max-width:970px;}
+#bonus h2 {margin:0 0 18px;color:var(--deep);}
+#bonus-list {grid-template-columns:1fr;gap:10px;}
+#bonus-list .bonus {grid-template-columns:86px 1fr;gap:14px;padding:10px;border-radius:14px;box-shadow:0 8px 24px -18px #103a2b66;}
+#bonus-list .bonus-art img {width:100%;height:auto;aspect-ratio:auto;}
+#bonus-list .eyebrow {margin:0 0 5px;padding:0;background:none;font-size:12px;}
+#bonus-list h3 {margin:0;font-size:18px;line-height:1.16;}
+#bonus-list .bonus-description {margin:5px 0 0;font-size:13px;line-height:1.4;}
+.bonus-deadline {margin:16px 0 3px;text-align:center;font-size:14px;font-weight:650;}
+.bonus-clock {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 12px;font-size:14px;}
+.bonus-clock .digits {display:flex;align-items:baseline;gap:3px;margin:0;}
+.bonus-clock .time-unit {width:auto;display:flex;gap:2px;align-items:baseline;}
+.bonus-clock .time-unit b,.bonus-clock .colon {font-size:17px;}
+.bonus-clock .time-unit small {font-size:11px;}
+.closing .bonus-clock {margin:6px 0 16px;}
+.closing .sealed-action .buy {white-space:normal;text-wrap:balance;line-height:1.2;}
+.urgency-card {background:var(--deep);box-shadow:var(--shadow);}
+.urgency-card > p {margin-bottom:5px;font-size:13px;}
+.footer .footer-line {display:block;text-align:center;font-size:14px;line-height:1.9;color:#d5e4db;}
+.footer .footer-line a {display:inline;min-height:0;text-underline-offset:3px;}
+@media(min-width:680px) {
+  #bonus-list {grid-template-columns:1fr 1fr;gap:16px;}
+  #bonus-list .bonus {grid-template-columns:minmax(75px,112px) 1fr;padding:14px;}
+  #bonus-list h3 {font-size:clamp(18px,1.7vw,23px);}
+}
+  </style>
   <style>
 
 :root {
@@ -106,8 +506,10 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
 @media(min-width:768px){.edition-opening {padding-block:32px;gap:18px;}.edition-heading h1 {max-width:24em;font-size:clamp(36px,3.25vw,48px);}.edition-art {width:min(58vw,610px);}.edition-action .buy {max-width:420px;}}
   </style>
   <script defer src="config.js?v=produto-real"></script>
-  <link rel="stylesheet" href="gallery.css?v=estatica-1">
-  <link rel="stylesheet" href="product-preview.css">
+  <link rel="stylesheet" href="gallery.css?v=estatica-1" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="gallery.css?v=estatica-1"></noscript>
+  <link rel="stylesheet" href="product-preview.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="product-preview.css"></noscript>
   <script defer src="product-preview.js"></script>
   <script defer src="gallery.js?v=estatica-1"></script>
   <script defer src="app.js?v=estatico-1"></script>
@@ -134,9 +536,9 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
       <div class="edition-heading">
         <h1 id="title">Não sabe por onde começar a organizar seu dinheiro? <span class="headline-accent">Comece pelo Segredo 01 hoje.</span></h1>
         </div>
-      <figure class="edition-art"><picture class="edition-kit"><source type="image/avif" srcset="assets/media/conjunto-salomao-580.avif 580w, assets/media/conjunto-salomao-800.avif 800w, assets/media/conjunto-salomao-1200.avif 1200w" sizes="(min-width:768px) 610px, 96vw"><img id="hero-cover" fetchpriority="high" src="assets/media/conjunto-salomao-580.webp" srcset="assets/media/conjunto-salomao-580.webp 580w, assets/media/conjunto-salomao-800.webp 800w, assets/media/conjunto-salomao-1200.webp 1200w" sizes="(min-width:768px) 610px, 96vw" width="580" height="336" alt="Os Segredos da Riqueza de Salomão com as folhas 01, 04 e 07 em leque atrás do livro e a capa do e-book na tela do iPhone à direita."></picture></figure>
+      <figure class="edition-art"><picture class="edition-kit"><source type="image/avif" srcset="assets/media/conjunto-salomao-580.avif 580w, assets/media/conjunto-salomao-700.avif 700w, assets/media/conjunto-salomao-800.avif 800w, assets/media/conjunto-salomao-1200.avif 1200w" sizes="(min-width:768px) 610px, 96vw"><img id="hero-cover" fetchpriority="high" src="assets/media/conjunto-salomao-580.webp" srcset="assets/media/conjunto-salomao-580.webp 580w, assets/media/conjunto-salomao-700.webp 700w, assets/media/conjunto-salomao-800.webp 800w, assets/media/conjunto-salomao-1200.webp 1200w" sizes="(min-width:768px) 610px, 96vw" width="580" height="336" alt="Os Segredos da Riqueza de Salomão com as folhas 01, 04 e 07 em leque atrás do livro e a capa do e-book na tela do iPhone à direita."></picture></figure>
       <div class="edition-action"><p class="edition-deck">Princípios de Provérbios e Eclesiastes transformados em um passo a passo simples pra você consultar e melhorar a sua vida financeira.</p>
-        <div class="sealed-action"><a href="https://pay.cakto.com.br/3cc7ew3_1376854" class="buy" data-buy>Quero acessar agora <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a><img class="cta-seal" src="assets/media/garantia-80.webp" srcset="assets/media/garantia-80.webp 80w, assets/media/garantia.webp 192w" sizes="46px" loading="lazy" width="192" height="192" alt="Garantia de 7 dias"></div>
+        <div class="sealed-action"><a href="https://pay.cakto.com.br/3cc7ew3_1376854" class="buy" data-buy>Quero acessar agora <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a><img class="cta-seal" src="assets/media/garantia-80.webp" loading="lazy" width="192" height="192" alt="Garantia de 7 dias"></div>
         <div class="hero-assurance">
           <div class="avatar-row" aria-hidden="true"><img loading="lazy" fetchpriority="low" width="40" height="40" src="assets/media/perfis/48/surfe.webp" alt="Rapaz surfando no mar"><img loading="lazy" fetchpriority="low" width="40" height="40" src="assets/media/perfis/48/bahia.webp" alt="Rapaz de barba sorrindo ao ar livre"><img loading="lazy" fetchpriority="low" width="40" height="40" src="assets/media/perfis/48/retrato.webp" alt="Mulher sorrindo entre árvores"><img loading="lazy" fetchpriority="low" width="40" height="40" src="assets/media/perfis/48/sofa.webp" alt="Mulher de óculos sentada no sofá"><img loading="lazy" fetchpriority="low" width="40" height="40" src="assets/media/perfis/48/rosto.webp" alt="Retrato de um homem de barba"><img loading="lazy" fetchpriority="low" width="40" height="40" src="assets/media/perfis/48/selfie.webp" alt="Mulher de cabelo cacheado em uma selfie ao ar livre"></div>
           <p class="hero-trust">
@@ -289,7 +691,7 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
             <img width="941" height="1672" alt="Conversa de André Lima sobre o acesso ao material." decoding="async" loading="lazy" src="assets/media/feedbacks/produto-atual-16.webp"></div></div></div></div></section>
     <section class="urgency-section" aria-labelledby="urgency-title"><div class="urgency-card"><p>Os 2 bônus grátis valem só para compras feitas hoje</p><h2 id="urgency-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> BÔNUS GRÁTIS DE HOJE TERMINAM EM</h2><div class="digits" hidden role="timer" aria-live="off"><span class="time-unit"><b data-unit="hours">00</b><small>horas</small></span><span class="colon" aria-hidden="true">:</span><span class="time-unit"><b data-unit="minutes">00</b><small>min</small></span><span class="colon" aria-hidden="true">:</span><span class="time-unit"><b data-unit="seconds">00</b><small>seg</small></span></div></div></section>
     <section id="plano" aria-label="Oferta da coleção"><article class="collection-card" id="offer-card" aria-labelledby="offer-title"><p class="collection-badge">2 BÔNUS • ACESSO VITALÍCIO</p><div class="collection-covers"><picture class="edition-kit">
-            <img loading="lazy" src="assets/media/conjunto-salomao-580.webp" srcset="assets/media/conjunto-salomao-580.webp 580w, assets/media/conjunto-salomao-800.webp 800w, assets/media/conjunto-salomao-1200.webp 1200w" sizes="(min-width:768px) 180px, 42vw" width="580" height="336" alt="Os Segredos da Riqueza de Salomão com as folhas 01, 04 e 07 em leque atrás do livro e a capa do e-book na tela do iPhone à direita."></picture></div><h2 class="collection-title" id="offer-title">Plano Completo + 2 Bônus</h2><ul class="collection-includes"><li><svg class="icon" aria-hidden="true" viewBox="0 0 256 256"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg><span>Livro principal com 80 segredos ilustrados em PDF</span></li>
+            <img loading="lazy" src="assets/media/conjunto-salomao-580.webp" srcset="assets/media/conjunto-salomao-580.webp 580w, assets/media/conjunto-salomao-700.webp 700w, assets/media/conjunto-salomao-800.webp 800w, assets/media/conjunto-salomao-1200.webp 1200w" sizes="(min-width:768px) 180px, 42vw" width="580" height="336" alt="Os Segredos da Riqueza de Salomão com as folhas 01, 04 e 07 em leque atrás do livro e a capa do e-book na tela do iPhone à direita."></picture></div><h2 class="collection-title" id="offer-title">Plano Completo + 2 Bônus</h2><ul class="collection-includes"><li><svg class="icon" aria-hidden="true" viewBox="0 0 256 256"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg><span>Livro principal com 80 segredos ilustrados em PDF</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span>Os 365 Ladrões Invisíveis do Seu Dinheiro</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span>Os 100 Códigos da Mente Milionária</span></li>
             <li><svg class="icon" aria-hidden="true" viewBox="0 0 256 256"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"></path></svg><span>Segredos práticos para organizar suas contas do mês</span></li>
@@ -311,7 +713,7 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
         <details class="faq-item"><summary>Por quanto tempo tenho acesso?</summary><p>O acesso é vitalício e o pagamento é único. Você pode baixar os PDFs e guardá-los para consultar quando precisar.</p></details>
         <details class="faq-item"><summary>Como funciona a garantia?</summary><p>A garantia vale por sete dias após a compra. Se quiser solicitar o reembolso, use o canal de atendimento indicado no comprovante de pagamento.</p></details></div>
       <a id="faq-suporte" class="support-card" target="_blank" rel="noopener" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o."><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg><span class="support-copy"><strong>Tire suas dúvidas pelo WhatsApp</strong><span>Fale com a gente antes de decidir</span></span><span class="support-arrow" aria-hidden="true">→</span></a></div></div></section>
-    <section class="closing edition-section"><div class="wrap"><h2>Comece hoje. R$ 19,99, acesso imediato, 7 dias de garantia.</h2><div class="bonus-clock"><span>Compre hoje e leve os 2 bônus</span><div class="digits" hidden role="timer" aria-live="off"><span class="time-unit"><b data-unit="hours">00</b><small>horas</small></span><span class="colon" aria-hidden="true">:</span><span class="time-unit"><b data-unit="minutes">00</b><small>min</small></span><span class="colon" aria-hidden="true">:</span><span class="time-unit"><b data-unit="seconds">00</b><small>seg</small></span></div></div><div class="sealed-action"><a href="https://pay.cakto.com.br/3cc7ew3_1376854" class="buy" data-buy>Quero organizar minhas contas</a><img class="cta-seal" src="assets/media/garantia-80.webp" srcset="assets/media/garantia-80.webp 80w, assets/media/garantia.webp 192w" sizes="46px" loading="lazy" width="192" height="192" alt="Garantia de 7 dias"></div><p class="pay-note">Acesso imediato por e-mail · <span class="payment-label">Pagamento seguro</span></p><a class="team-contact" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg>Fale com a Equipe Coleção Salomão</a></div></section>
+    <section class="closing edition-section"><div class="wrap"><h2>Comece hoje. R$ 19,99, acesso imediato, 7 dias de garantia.</h2><div class="bonus-clock"><span>Compre hoje e leve os 2 bônus</span><div class="digits" hidden role="timer" aria-live="off"><span class="time-unit"><b data-unit="hours">00</b><small>horas</small></span><span class="colon" aria-hidden="true">:</span><span class="time-unit"><b data-unit="minutes">00</b><small>min</small></span><span class="colon" aria-hidden="true">:</span><span class="time-unit"><b data-unit="seconds">00</b><small>seg</small></span></div></div><div class="sealed-action"><a href="https://pay.cakto.com.br/3cc7ew3_1376854" class="buy" data-buy>Quero organizar minhas contas</a><img class="cta-seal" src="assets/media/garantia-80.webp" loading="lazy" width="192" height="192" alt="Garantia de 7 dias"></div><p class="pay-note">Acesso imediato por e-mail · <span class="payment-label">Pagamento seguro</span></p><a class="team-contact" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg>Fale com a Equipe Coleção Salomão</a></div></section>
   </main>
   <footer class="footer"><div class="wrap footer-line">
     <a href="#principal">Coleção Salomão</a> · Produto digital em PDF · <span>Suporte: <a target="_blank" rel="noopener" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o.">Equipe Coleção Salomão (WhatsApp (22) 99265-2097)</a></span> · <a href="mailto:empresakagency@gmail.com">empresakagency@gmail.com</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a>
