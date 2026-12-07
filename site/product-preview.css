@@ -34,3 +34,6 @@
   .phone-presentation .buy {align-self:start;}
   .reader-device {justify-self:center;width:220px;}
 }
+
+.print-surface {display:block;aspect-ratio:4/3;}
+.material-fotos figure:nth-child(2) .print-surface {aspect-ratio:3/4;}
