@@ -4,7 +4,7 @@
   function initialize() {
     const gallery = document.getElementById("sample-gallery");
     const samples = (window.SITE_CONFIG?.samples || []).filter(page => page?.src && page?.full);
-    if (!gallery || gallery.children.length || !samples.length) return;
+    if (!gallery || !samples.length) return;
     const labels = window.SITE_CONFIG.galleryLabels;
 
     // Lucide icons (ISC). Only the paths used by this component are included.
@@ -32,33 +32,10 @@
       return node;
     };
 
-    gallery.classList.add("sg-gallery");
-    const track = element("div", "sg-track");
-    track.id = "sample-slides";
-    track.setAttribute("role", "group");
-    track.setAttribute("aria-label", labels.region);
-    gallery.append(track);
-
-    const slides = samples.map((page, index) => {
-      const figure = element("figure", "sg-slide");
-      const link = element("a", "sg-frame");
-      link.href = page.full;
-      link.setAttribute("aria-label", labels.open + " " + page.title);
-      const image = element("img", "sg-page");
-      image.alt = page.alt || page.title;
-      image.width = page.width || 1072;
-      image.height = page.height || 1516;
-      image.loading = "lazy";
-      image.src = page.src;
-      image.decoding = "async";
-      const expand = element("span", "sg-expand");
-      expand.innerHTML = icon("plus");
-      link.append(image, expand);
-      const caption = element("figcaption", "sg-caption");
-      const heading = element("strong", "sg-title", page.folio + " · " + page.title);
-      caption.append(heading, element("span", "sg-description", page.description));
-      figure.append(link, caption);
-      track.append(figure);
+    const track = gallery.querySelector(".sg-track");
+    const slides = Array.from(track.children, (figure, index) => {
+      const link = figure.querySelector(".sg-frame");
+      const image = link.querySelector("img");
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !dialog.showModal) return;
         event.preventDefault();

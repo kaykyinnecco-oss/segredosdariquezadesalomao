@@ -97,5 +97,17 @@
 @media(prefers-reduced-motion:reduce){.sg-track,.sg-slide {transition:none;}.sample-preview::before {display:none;}}
 #amostra .sample-card {display:grid;}
 @media(min-width:1024px) {.sg-caption {font-size:clamp(10px,.88vw,11px);}}
-#sample-gallery:empty::before {content:"";display:block;width:76%;max-width:281px;aspect-ratio:949/1343;margin:6px auto 85px;}
-@media(min-width:1024px) {#sample-gallery:empty::before {width:calc((100% - 24px)/3);}}
+
+/* As páginas e links ampliados já funcionam antes da inicialização do leitor. */
+.sg-gallery > .sg-track {transform:none;overflow-x:auto;scroll-snap-type:x mandatory;}
+.sg-gallery > .sg-track .sg-slide {opacity:1;transform:none;scroll-snap-align:center;}
+@media(min-width:1024px) {
+  #amostra .sample-card {display:flex;flex-direction:column;align-items:stretch;gap:18px;}
+  #amostra .sample-details {display:flex;max-width:none;justify-content:space-between;align-items:center;gap:24px;}
+  #amostra .sample-benefits {display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;}
+  #amostra .sample-link {width:auto;flex:none;}
+}
+@media (scripting:none) {
+  .gallery-strip {overflow-x:auto;}
+  .gallery-group[aria-hidden] {display:none;}
+}

@@ -6,38 +6,12 @@ Abra `site/index.html` com um duplo clique. As capturas para revisão em celular
 
 ## Configurar a página
 
-Edite `site/config.js`, salve e atualize a página no navegador.
+A página é estática. Edite a copy, a oferta, os links de suporte, as galerias e o FAQ em \`site/index.html\`. Os termos e a política ficam em \`site/termos.html\` e \`site/privacidade.html\`.
 
-| Campo | O que editar |
-| --- | --- |
-| `CHECKOUT_URL` | Endereço HTTPS definitivo do pagamento. Todos os botões de compra usam esse destino. Enquanto o campo estiver vazio, o clique exibe o aviso de prévia. |
-| `price`, `currency`, `previousPrice` | O preço inicial é R$ 19,99, configurado como `19.99` em `BRL`. O Pixel usa esses mesmos valores. Para uma comparação comprovada, preencha `previousPrice` com `value` e `label`. O padrão é `null`. |
-| Abertura e textos editoriais | A abertura e as seções editoriais ficam em `site/index.html`. O título da aba e a descrição usam `productName` e `subtitle`. |
-| Mockups | Os arquivos WebP em `assets/media/hero-leitura-*` são as composições do hero. A oferta usa as imagens do pacote completo, com os dois bônus. |
-| `samples` e `bonuses` | As três amostras formam uma pilha com o Segredo 01 à frente. Cada bônus usa sua própria capa e descrição. |
-| `usagePhotos` | Sete fotos mostram como consultar a biblioteca na tela e no papel. A ordem do array define a ordem da galeria. |
-| `offer`, `offer.paymentMethods` | Edite o destaque em `badge`, o botão em `cta` e o passo a passo em `steps`. A prévia apresenta Pix, Visa e Mastercard. Mantenha em `paymentMethods` os meios habilitados no checkout, com o nome em `name` e o caminho do ícone em `image`. A plataforma de pagamentos define os meios que o cliente poderá usar. |
-| `testimonials.enabled`, `testimonials.entries` | A prévia exibe os oito prints fornecidos. Confira cada conversa com a mensagem recebida e a autorização para usar nome, foto e conteúdo na página. Atualize os registros em `entries` ou use `enabled: false` para ocultar a seção. |
-| `guaranteeEnabled`, `faq` | Habilite a garantia anunciada conforme as condições da oferta. Cada pergunta aceita `question`, `answer` e, opcionalmente, `guaranteeOnly: true` para exibição condicionada à garantia. |
-| `links` | Configure o endereço oficial da Cakto em `CHECKOUT_URL` e o e-mail em `links.support` no formato `mailto:`. Links oficiais em `terms` e `privacy` substituem os painéis locais. O checkout recebe UTMs e fbclid. |
-| `pixelId`, `productId` | Identificadores do Pixel da Meta e do produto nos eventos. |
-
-As fotos e as conversas usam `image`, `width`, `height` e `imageAlt`. As versões compactas usam o sufixo `-compacta.webp`.
-
-As galerias de fotos e conversas deslizam continuamente enquanto estão visíveis. Com movimento reduzido, a pessoa pode percorrer a faixa manualmente.
-
-Preços avulsos comprovados podem ser informados em `bonusPrices`. Com o campo vazio, a oferta exibe “2 bônus incluídos”. As cidades dos depoimentos são opcionais em `testimonials.entries[].city`.
-
-### Contagem de páginas do pacote
-
-As **444 páginas** correspondem à soma dos três PDFs de entrega. Se os arquivos forem substituídos, confira a nova contagem e atualize o card.
-
-| PDF de entrega | Páginas |
-| --- | ---: |
-| `777 Segredos da Riqueza de Salomão.pdf` | 307 |
-| `365-Caderno-de-Investigacao.pdf` | 81 |
-| `100-Atlas-de-Decisoes.pdf` | 56 |
-| **Total** | **444** |
+- O destino de compra aparece nos links \`a[data-buy]\` do HTML e em \`CHECKOUT_URL\` de \`site/config.js\`. Mantenha os dois sincronizados para quem navega com ou sem JavaScript.
+- O preço publicado deve coincidir com o valor enviado pelo Pixel em \`config.price\` e com a oferta da Cakto.
+- O leitor ampliado usa as miniaturas do HTML e as imagens de \`config.samples\` na mesma ordem. O celular animado usa seis páginas WebP em \`assets/media/material-real/\`. Guarde o PDF de entrega fora de \`site/\`.
+- As galerias contínuas têm uma sequência principal e uma cópia visual para o loop. Atualize ambas ao trocar imagens.
 
 ## Publicar
 
@@ -56,6 +30,6 @@ O destino dos botões é o campo público `CHECKOUT_URL` em `site/config.js`. En
 
 ### Meta Pixel
 
-O Pixel `2429955871112248` carrega após a autorização em **Preferências de privacidade**, no rodapé. A escolha fica salva no navegador e pode ser revista no mesmo local. Com autorização, a página envia `PageView` e `ViewContent` uma vez por carregamento e envia `InitiateCheckout` ao abrir o checkout configurado.
+O Pixel `2429955871112248` é inicializado em `site/commerce.js`. A página envia `PageView` e `ViewContent` uma vez por carregamento e `InitiateCheckout` no clique de compra. O destino da Cakto preserva os parâmetros `utm_*` e `fbclid`.
 
 Depois da publicação, confira os três eventos em **Testar eventos**, no Gerenciador de Eventos da Meta. Configure `Purchase` na plataforma de pagamento para registrá-lo após a confirmação real da compra.
