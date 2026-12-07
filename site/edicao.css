@@ -387,6 +387,7 @@ a.buy {text-decoration:none;}
 .bonus-clock .time-unit b,.bonus-clock .colon {font-size:17px;}
 .bonus-clock .time-unit small {font-size:11px;}
 .closing .bonus-clock {margin:6px 0 16px;}
+.closing .sealed-action .buy {white-space:normal;text-wrap:balance;line-height:1.2;}
 .urgency-card {background:var(--deep);box-shadow:var(--shadow);}
 .urgency-card > p {margin-bottom:5px;font-size:13px;}
 .footer .footer-line {display:block;text-align:center;font-size:14px;line-height:1.9;color:#d5e4db;}

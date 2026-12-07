@@ -6,11 +6,11 @@ Abra `site/index.html` com um duplo clique. As capturas para revisão em celular
 
 ## Configurar a página
 
-A página é estática. Edite a copy, a oferta, os links de suporte, as galerias e o FAQ em \`site/index.html\`. Os termos e a política ficam em \`site/termos.html\` e \`site/privacidade.html\`.
+A página é estática. Edite a copy, a oferta, os links de suporte, as galerias e o FAQ em `site/index.html`. Os termos e a política ficam em `site/termos.html` e `site/privacidade.html`.
 
-- O destino de compra aparece nos links \`a[data-buy]\` do HTML e em \`CHECKOUT_URL\` de \`site/config.js\`. Mantenha os dois sincronizados para quem navega com ou sem JavaScript.
-- O preço publicado deve coincidir com o valor enviado pelo Pixel em \`config.price\` e com a oferta da Cakto.
-- O leitor ampliado usa as miniaturas do HTML e as imagens de \`config.samples\` na mesma ordem. O celular animado usa seis páginas WebP em \`assets/media/material-real/\`. Guarde o PDF de entrega fora de \`site/\`.
+- O destino de compra aparece nos links `a[data-buy]` do HTML e em `CHECKOUT_URL` de `site/config.js`. Mantenha os dois sincronizados para quem navega com ou sem JavaScript.
+- O preço publicado deve coincidir com o valor enviado pelo Pixel em `config.price` e com a oferta da Cakto.
+- O leitor ampliado usa as miniaturas do HTML e as imagens de `config.samples` na mesma ordem. O celular animado usa seis páginas WebP em `assets/media/material-real/`. Guarde o PDF de entrega fora de `site/`.
 - As galerias contínuas têm uma sequência principal e uma cópia visual para o loop. Atualize ambas ao trocar imagens.
 
 ## Publicar
