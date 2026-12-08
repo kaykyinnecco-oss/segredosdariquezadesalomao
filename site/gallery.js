@@ -9,7 +9,7 @@
   const image = dialog.querySelector("img");
   const caption = dialog.querySelector("p");
   photos.forEach((link, index) => {
-    const label = link.closest("figure").querySelector("figcaption").textContent;
+    const label = link.getAttribute("aria-label").replace(/^Ampliar(?: foto)?:\s*/i, "");
     link.addEventListener("click", event => {
       if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
