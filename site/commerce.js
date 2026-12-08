@@ -50,8 +50,20 @@
     window.fbq("init", pixelId);
     window.fbq("trackSingle", pixelId, "PageView");
     window.fbq("trackSingle", pixelId, "ViewContent", productData());
-    if (document.readyState === "complete") requestPixelSdk();
-    else window.addEventListener("load", requestPixelSdk, { once:true });
+    // A visita já está na fila. Dê prioridade à pintura da capa antes do download da Meta.
+    function loadPixelAfterCover() {
+      const cover = document.querySelector("#hero-cover");
+      if (!cover || !cover.decode || document.visibilityState !== "visible") {
+        requestPixelSdk();
+        return;
+      }
+      cover.decode().then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(requestPixelSdk));
+      }, requestPixelSdk);
+    }
+    if (document.readyState === "complete") loadPixelAfterCover();
+    else window.addEventListener("load", loadPixelAfterCover, { once:true });
+    window.addEventListener("pagehide", requestPixelSdk, { once:true });
   }
 
   const dock = document.getElementById("purchase-dock");
