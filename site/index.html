@@ -552,8 +552,8 @@ img {display:block;max-width:100%;height:auto;} [hidden]{display:none!important;
 
   </style>
   <script defer src="product-preview.js"></script>
-  <script defer src="gallery.js?v=fotos-reais"></script>
-  <script defer src="app.js?v=midia-3"></script>
+  <script defer src="gallery.js?v=fotos-loop"></script>
+  <script defer src="app.js?v=midia-4"></script>
   <script defer src="countdown.js?v=cartao"></script>
   <script defer src="commerce.js?v=pageview-2"></script>
 <style>
@@ -641,7 +641,17 @@ html:has(#photo-lightbox[open]) {overflow:hidden;}
   .footer {padding-bottom:calc(var(--dock-height,72px) + env(safe-area-inset-bottom,0px) + 12px);}
 }
 </style>
-</head>
+<style>
+main .proof-block {padding:0}.proof-block ul.wrap{display:grid;grid-template-columns:1fr 1fr;max-width:720px;min-height:64px;align-items:center}.proof-block ul li{flex-direction:row;align-items:center;text-align:left;font-size:14px;gap:7px;padding:3px 6px}.proof-block li span{max-width:15ch}.proof-block li svg,.receive .included-list svg{width:29px;height:29px;padding:5px;border:1px solid #b9a367;border-radius:50%;color:#eed48c}
+@media(max-width:767px){.edition-hero .edition-opening{padding-top:30px;row-gap:20px}.edition-hero .edition-heading h1{font-size:clamp(28px,8vw,34px);font-weight:800;line-height:1.18;letter-spacing:-.01em;text-wrap:balance;max-width:22ch;margin:auto}.edition-hero .edition-art{width:100%;max-width:none}}
+.timer-card{background:linear-gradient(125deg,#c8102e,#7a0b14);grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px;gap:6px 8px}.timer-title{grid-column:1/-1;font-size:12px}.timer-card p{justify-self:start;text-align:left;font-size:11.5px;max-width:27ch}.timer-card .digits{margin:0;gap:6px}.timer-card .digits>span{display:flex;align-items:baseline;min-width:0;padding:4px;position:relative}.timer-card .digits>span+span:before{content:":";position:absolute;left:-6px}.timer-card b{font-size:17px}.timer-card small{font-size:10px;color:white}.timer-compact{padding:7px}
+#purchase-dock{padding-block:7px}#purchase-dock .buy{height:44px;min-height:44px;padding-block:0}#purchase-dock strong{font-size:19px}#purchase-dock small{font-size:12px}
+.real-gallery{overflow-anchor:none;display:flex;gap:14px;max-width:none;overflow-x:auto;scroll-snap-type:none}.real-photo{flex:0 0 min(76vw,270px)}.photo-dots{display:none}
+.receive .included-list{padding:0;border:0;background:none;display:grid;grid-template-columns:1fr 1fr;gap:9px}.receive .included-list li,.receive-steps li{background:linear-gradient(130deg,#0f3a2c,#0a2419);color:white;border:1px solid #9d8955;border-radius:16px;padding:14px;box-shadow:0 8px 16px -9px #092c21a0;align-items:center}.receive .included-list li:first-child{grid-column:1/-1;justify-content:center;padding:18px}.receive .included-list svg{align-self:center}.receive #quantity{font-size:40px;color:#f3db99}.receive-steps{position:relative;gap:10px}.receive-steps li{z-index:1;padding:8px 5px}.receive-steps li:before{background:#ead296;color:#18382d}.receive-steps:before{content:"";position:absolute;top:50%;left:4%;right:4%;height:3px;background:#b29147;transform:scaleX(var(--progress,1));transform-origin:left;transition:transform .45s}
+@media(prefers-reduced-motion:no-preference){.receive .entered{animation:rise .45s both;animation-delay:var(--delay,0ms)}@keyframes rise{from{opacity:.3;transform:translateY(8px)}}.receive .included-list li:active{transform:translateY(-2px)}.receive .included-list li:first-child{position:relative;overflow:hidden}.receive .included-list li:first-child:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#e6ca7620,transparent 60%);animation:timer-glint 4s infinite}}
+.plan-card{border:4px solid #0fa04b;box-shadow:0 4px 22px #0fa04b25}.plan-body{padding:16px}.plan-book{grid-template-columns:72px 1fr;padding-block:16px}.plan-extras,.plan-payment{padding-block:14px}.plan-extras li{grid-template-columns:30px 1fr;gap:1px 10px;padding:8px 12px;border-radius:16px;background:white;border:1px solid #e3ebe5;box-shadow:0 5px 12px -6px #15362644,0 1px 3px #0001}.plan-extras li img{grid-row:1/3}.plan-extras li span{font-weight:700}.plan-extras small{grid-column:2;background:none;padding:0}.prices{white-space:nowrap;font-size:13px}.prices strong{font-size:clamp(29px,8vw,38px);color:var(--deep)}
+@media(max-width:390px){.plan-book,.plan-extras,.plan-payment{padding-block:9px}.plan-body{padding:12px}.plan-extras li{padding-block:5px}}
+</style></head>
 <body>
   <a class="skip" href="#principal">Pular para o conteúdo</a>
   <!-- Símbolos da biblioteca Lucide, distribuídos localmente. -->
@@ -677,7 +687,7 @@ html:has(#photo-lightbox[open]) {overflow:hidden;}
       <ul class="wrap">
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v5M3 5l8.5 6L20 5M13 16l1.5-1.5a2.5 2.5 0 0 1 3.5 0m-2 5-1 1a2.5 2.5 0 0 1-3.5-3.5l1.5-1.5M19 17l1.5-1.5A2.5 2.5 0 0 0 17 12l-1 1"/></svg><span>Acesso por e-mail e WhatsApp</span></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Folhas A4 prontas para imprimir</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><span>7 dias de garantia</span></li>
+        
       </ul>
     </section>
     <div class="support-intro wrap"><a class="support-card" target="_blank" rel="noopener" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o."><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg><span class="support-copy"><strong>Dúvidas? Fale com a Equipe Coleção Salomão</strong><span>Atendimento pelo WhatsApp</span></span><span class="support-arrow" aria-hidden="true">→</span></a></div>
@@ -691,42 +701,44 @@ html:has(#photo-lightbox[open]) {overflow:hidden;}
     <section class="material-real edition-section" aria-labelledby="material-real-title"><div class="wrap">
       <h2 id="material-real-title">Veja o material de verdade</h2>
       <div class="real-gallery" role="group" aria-label="Fotos do material impresso" tabindex="0">
-        <figure class="real-photo">
+        <figure class="real-photo"><a href="assets/media/material-real/cena-01.webp" aria-label="Ampliar: Planejamento financeiro colaborativo na mesa"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-01-480.webp" alt="Planejamento financeiro colaborativo na mesa"></a><figcaption>Planejamento financeiro colaborativo na mesa</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-02.webp" aria-label="Ampliar: Planejamento Financeiro com Sabedoria"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-02-480.webp" alt="Planejamento Financeiro com Sabedoria"></a><figcaption>Planejamento Financeiro com Sabedoria</figcaption></figure>
+<figure class="real-photo">
           <a href="assets/media/material-real/impresso-2027-1500.webp" aria-label="Ampliar foto: Três folhas do livro">
             <img src="assets/media/material-real/impresso-2027-440.webp" srcset="assets/media/material-real/impresso-2027-440.webp 440w, assets/media/material-real/impresso-2027-800.webp 800w" sizes="(min-width:768px) 265px, 76vw" width="440" height="330" loading="lazy" decoding="async" alt="Três folhas impressas com o Segredo 07 ao centro">
           </a>
           <figcaption>Três folhas do livro</figcaption>
         </figure>
-        <figure class="real-photo">
+<figure class="real-photo"><a href="assets/media/material-real/cena-03.webp" aria-label="Ampliar: Café, Sabedoria e Planejamento Financeiro"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-03-480.webp" alt="Café, Sabedoria e Planejamento Financeiro"></a><figcaption>Café, Sabedoria e Planejamento Financeiro</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-04.webp" aria-label="Ampliar: Casal Planeja o Futuro Juntos"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-04-480.webp" alt="Casal Planeja o Futuro Juntos"></a><figcaption>Casal Planeja o Futuro Juntos</figcaption></figure>
+<figure class="real-photo">
           <a href="assets/media/material-real/impresso-2030-1500.webp" aria-label="Ampliar foto: Sua primeira meta de reserva">
             <img src="assets/media/material-real/impresso-2030-440.webp" srcset="assets/media/material-real/impresso-2030-440.webp 440w, assets/media/material-real/impresso-2030-800.webp 800w" sizes="(min-width:768px) 265px, 76vw" width="440" height="587" loading="lazy" decoding="async" alt="Detalhe do Segredo 07 sobre a primeira meta de reserva">
           </a>
           <figcaption>Sua primeira meta de reserva</figcaption>
         </figure>
-        <figure class="real-photo">
+<figure class="real-photo"><a href="assets/media/material-real/cena-05.webp" aria-label="Ampliar: Homem apresenta guia financeiro ilustrado"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-05-480.webp" alt="Homem apresenta guia financeiro ilustrado"></a><figcaption>Homem apresenta guia financeiro ilustrado</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-06.webp" aria-label="Ampliar: Impressão do Segredo de Salomão"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-06-480.webp" alt="Impressão do Segredo de Salomão"></a><figcaption>Impressão do Segredo de Salomão</figcaption></figure>
+<figure class="real-photo">
           <a href="assets/media/material-real/impresso-2032-1500.webp" aria-label="Ampliar foto: Seu mês em uma página">
             <img src="assets/media/material-real/impresso-2032-440.webp" srcset="assets/media/material-real/impresso-2032-440.webp 440w, assets/media/material-real/impresso-2032-800.webp 800w" sizes="(min-width:768px) 265px, 76vw" width="440" height="587" loading="lazy" decoding="async" alt="Segredo 79 impresso com os campos para montar o plano do mês">
           </a>
           <figcaption>Seu mês em uma página</figcaption>
         </figure>
-        <figure class="real-photo">
+<figure class="real-photo"><a href="assets/media/material-real/cena-07.webp" aria-label="Ampliar: Mulher Apresenta Infográfico de Salomão"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-07-480.webp" alt="Mulher Apresenta Infográfico de Salomão"></a><figcaption>Mulher Apresenta Infográfico de Salomão</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-08.webp" aria-label="Ampliar: Mulher sorridente com plano financeiro"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-08-480.webp" alt="Mulher sorridente com plano financeiro"></a><figcaption>Mulher sorridente com plano financeiro</figcaption></figure>
+<figure class="real-photo">
           <a href="assets/media/material-real/impresso-1892-1500.webp" aria-label="Ampliar foto: No papel e no celular">
             <img src="assets/media/material-real/impresso-1892-440.webp" srcset="assets/media/material-real/impresso-1892-440.webp 440w, assets/media/material-real/impresso-1892-800.webp 800w" sizes="(min-width:768px) 265px, 76vw" width="440" height="587" loading="lazy" decoding="async" alt="Material impresso sobre a mesa com o celular e o monitor ao fundo">
           </a>
           <figcaption>No papel e no celular</figcaption>
         </figure>
-        <figure class="real-photo">
-          <a href="assets/media/material-real/impresso-1891-1500.webp" aria-label="Ampliar foto: Da tela para a mesa">
-            <img src="assets/media/material-real/impresso-1891-440.webp" srcset="assets/media/material-real/impresso-1891-440.webp 440w, assets/media/material-real/impresso-1891-800.webp 800w" sizes="(min-width:768px) 265px, 76vw" width="440" height="587" loading="lazy" decoding="async" alt="Monitor e celular ao lado das folhas de estudo abertas na mesa">
-          </a>
-          <figcaption>Da tela para a mesa</figcaption>
-        </figure>
-        <figure class="real-photo">
-          <a href="assets/media/material-real/impresso-2029-1500.webp" aria-label="Ampliar foto: Folha A4 pronta pra imprimir">
-            <img src="assets/media/material-real/impresso-2029-440.webp" srcset="assets/media/material-real/impresso-2029-440.webp 440w, assets/media/material-real/impresso-2029-800.webp 800w" sizes="(min-width:768px) 265px, 76vw" width="440" height="587" loading="lazy" decoding="async" alt="Página do Segredo 07 sobre as outras folhas impressas">
-          </a>
-          <figcaption>Folha A4 pronta pra imprimir</figcaption>
-        </figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-09.webp" aria-label="Ampliar: Organizando os Segredos de Salomão"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-09-480.webp" alt="Organizando os Segredos de Salomão"></a><figcaption>Organizando os Segredos de Salomão</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-10.webp" aria-label="Ampliar: Segredos da Riqueza no Sofá"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-10-480.webp" alt="Segredos da Riqueza no Sofá"></a><figcaption>Segredos da Riqueza no Sofá</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-11.webp" aria-label="Ampliar: Planejamento financeiro no escritório"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-11-480.webp" alt="Planejamento financeiro no escritório"></a><figcaption>Planejamento financeiro no escritório</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-12.webp" aria-label="Ampliar: Planejamento Financeiro no Espaço de Trabalho"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-12-480.webp" alt="Planejamento Financeiro no Espaço de Trabalho"></a><figcaption>Planejamento Financeiro no Espaço de Trabalho</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-13.webp" aria-label="Ampliar: Planilha financeira na varanda"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-13-480.webp" alt="Planilha financeira na varanda"></a><figcaption>Planilha financeira na varanda</figcaption></figure>
+<figure class="real-photo"><a href="assets/media/material-real/cena-14.webp" aria-label="Ampliar: Segredo de Salomão na Geladeira"><img loading="lazy" decoding="async" width="480" height="600" src="assets/media/material-real/cena-14-480.webp" alt="Segredo de Salomão na Geladeira"></a><figcaption>Segredo de Salomão na Geladeira</figcaption></figure>
       </div>
       <div class="photo-dots" role="group" aria-label="Escolher foto"></div>
     </div></section>
@@ -753,7 +765,7 @@ html:has(#photo-lightbox[open]) {overflow:hidden;}
     </div></div></section>
     <section class="receive edition-section" id="entrega" aria-labelledby="receive-heading"><div class="wrap">
       <h2 id="receive-heading">O que você recebe</h2>
-      <ul class="included-list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>80 segredos ilustrados em PDF</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Folhas A4 para imprimir</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Acesso em qualquer dispositivo</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>2 bônus grátis</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>7 dias de garantia</span></li></ul>
+      <ul class="included-list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b id="quantity">80</b> segredos ilustrados em PDF</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg><span>Folhas A4 para imprimir</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book-open"/></svg><span>Acesso em qualquer dispositivo</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg><span>2 bônus grátis</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock-keyhole"/></svg><span>7 dias de garantia</span></li></ul>
       <ol class="receive-steps"><li>Compre</li><li>Receba por e-mail e WhatsApp</li><li>Abra e comece</li></ol>
     </div></section>
     <section id="feedback" class="feedback edition-section"><div class="wrap"><h2 class="section-title" id="feedback-title">O que dizem sobre o material</h2><div id="feedback-gallery" role="group" class="gallery-strip prints" style="--travel-time:384s" aria-label="Conversas de leitores"><div class="gallery-track"><div class="gallery-group">
@@ -798,9 +810,9 @@ html:has(#photo-lightbox[open]) {overflow:hidden;}
             <img src="assets/media/material-real/leitura-00-244.webp" srcset="assets/media/material-real/leitura-00-244.webp 244w, assets/media/material-real/leitura-00-488.webp 488w" sizes="(min-width:768px) 128px, 76px" width="244" height="345" loading="lazy" alt="Capa de Os Segredos da Riqueza de Salomão">
             <div><p class="plan-label">Livro principal</p><h2 id="offer-title">Plano Completo + 2 Bônus</h2><ul class="included-list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>80 segredos ilustrados em PDF</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Leitura no celular e impressão em A4</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Segredos práticos para organizar as contas do mês</span></li></ul></div>
           </div>
-          <div class="plan-extras"><h3>Bônus grátis</h3><ul><li><img src="assets/media/volume-1-280.webp" width="280" height="375" loading="lazy" alt=""><span>Os 365 Ladrões Invisíveis do Seu Dinheiro</span><small>GRÁTIS</small></li>
-<li><img src="assets/media/volume-2-280.webp" width="280" height="375" loading="lazy" alt=""><span>Os 100 Códigos da Mente Milionária</span><small>GRÁTIS</small></li></ul></div>
-          <div class="plan-payment"><s>De R$ 275,00</s><strong data-price>R$ 19,99</strong><span>Pagamento único</span>
+          <div class="plan-extras"><h3>Bônus grátis</h3><ul><li><img src="assets/media/volume-1-280.webp" width="280" height="375" loading="lazy" alt=""><span>Os 365 Ladrões Invisíveis do Seu Dinheiro</span><small>Bônus 01</small></li>
+<li><img src="assets/media/volume-2-280.webp" width="280" height="375" loading="lazy" alt=""><span>Os 100 Códigos da Mente Milionária</span><small>Bônus 02</small></li></ul></div>
+          <div class="plan-payment"><div class="prices"><s>De R$ 275,00</s> por <strong data-price>R$ 19,99</strong></div><span>Pagamento único</span>
             <a href="https://pay.cakto.com.br/3cc7ew3_1376854" class="buy" data-buy>Quero acessar agora</a>
             <p class="pay-note">Acesso imediato por e-mail e WhatsApp • Pagamento seguro</p>
             <div class="collection-trust"><div class="collection-guarantee">
@@ -827,7 +839,7 @@ html:has(#photo-lightbox[open]) {overflow:hidden;}
     <section class="closing edition-section"><div class="wrap"><h2>Comece hoje. R$ 19,99, acesso imediato, 7 dias de garantia.</h2><div class="timer-card timer-compact"><p>Os 2 bônus grátis valem só para compras feitas hoje</p></div><div class="sealed-action"><a href="https://pay.cakto.com.br/3cc7ew3_1376854" class="buy" data-buy>Quero organizar minhas contas</a><img class="cta-seal" src="assets/media/garantia-80.webp" loading="lazy" width="192" height="192" alt="Garantia de 7 dias"></div><p class="pay-note">Acesso imediato por e-mail · <span class="payment-label">Pagamento seguro</span></p><a class="team-contact" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 20.8l1.3-4.5A9 9 0 1 1 21 11.6Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.3-.2.7-.2.9.2l1 2.1c.1.3 0 .5-.2.8l-.7.8c.7 1.5 1.9 2.7 3.6 3.4l.8-1c.2-.3.5-.3.8-.2l2 .9c.4.2.4.5.3.9-.2 1.1-1.2 1.9-2.4 1.8-3.9-.4-7.7-4.1-7.9-7.4 0-1 .6-1.9 1.8-2.3Z"/></svg>Fale com a Equipe Coleção Salomão</a></div></section>
   </main>
   <dialog id="photo-lightbox" aria-labelledby="photo-caption"><form method="dialog"><button aria-label="Fechar foto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button></form><img alt=""><p id="photo-caption"></p></dialog>
-  <template id="timer-template"><strong class="timer-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg> BÔNUS GRÁTIS DE HOJE TERMINAM EM</strong><div class="digits" role="timer" aria-live="off"><span><b data-unit="hours">00</b><small>horas</small></span><span><b data-unit="minutes">00</b><small>min</small></span><span><b data-unit="seconds">00</b><small>seg</small></span></div></template>
+  <template id="timer-template"><strong class="timer-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg> BÔNUS GRÁTIS DE HOJE TERMINAM EM</strong><div class="digits" role="timer" aria-live="off"><span><b data-unit="hours">00</b><small>h</small></span><span><b data-unit="minutes">00</b><small>min</small></span><span><b data-unit="seconds">00</b><small>s</small></span></div></template>
   <footer class="footer"><div class="wrap footer-line">
     <a href="#principal">Coleção Salomão</a> · Produto digital em PDF · <span>Suporte: <a target="_blank" rel="noopener" href="https://wa.me/5522992652097?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%20Segredos%20da%20Riqueza%20de%20Salom%C3%A3o.">Equipe Coleção Salomão (WhatsApp (22) 99265-2097)</a></span> · <a href="mailto:empresakagency@gmail.com">empresakagency@gmail.com</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a>
   </div></footer>

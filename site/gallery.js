@@ -8,17 +8,8 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const image = dialog.querySelector("img");
   const caption = dialog.querySelector("p");
-  const controls = photos.map((link, index) => {
+  photos.forEach((link, index) => {
     const label = link.closest("figure").querySelector("figcaption").textContent;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", "Foto " + (index + 1) + " — " + label);
-    button.addEventListener("click", () => {
-      const left = track.scrollLeft + link.getBoundingClientRect().left -
-        track.getBoundingClientRect().left - (track.clientWidth - link.clientWidth) / 2;
-      track.scrollTo({ left, behavior: motion.matches ? "instant" : "smooth" });
-    });
-    dots.append(button);
     link.addEventListener("click", event => {
       if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -27,27 +18,52 @@
       caption.textContent = label;
       dialog.showModal();
     });
-    return button;
+
   });
-  function syncPosition() {
-    const middle = track.getBoundingClientRect().left + track.clientWidth / 2;
-    let nearest = 0;
-    let best = Infinity;
-    photos.forEach((link, index) => {
-      const rect = link.getBoundingClientRect();
-      const distance = Math.abs(rect.left + rect.width / 2 - middle);
-      if (distance < best) { nearest = index; best = distance; }
-    });
-    controls.forEach((button, index) => button.setAttribute("aria-current", String(index === nearest)));
+  let visible = false, frame = 0, last = 0, fraction = 0, resumeAt = 0, pressed = false;
+  function tick(now) {
+    frame = 0;
+    if (!visible || motion.matches || document.hidden) { last = 0; return; }
+    if (!pressed && !dialog.open && now >= resumeAt && last) {
+      fraction += Math.min(50, now-last)*0.026;
+      const pixels = Math.floor(fraction);
+      fraction -= pixels;
+      track.scrollLeft += pixels;
+      // Recicle o primeiro cartão fora da área visível, mantendo a mesma posição visual.
+      const first = track.firstElementChild;
+      const step = first.nextElementSibling.offsetLeft-first.offsetLeft;
+      if (step > 0 && track.scrollLeft >= step) {
+        const position = track.scrollLeft;
+        track.append(first);
+        track.scrollLeft = position-step;
+      }
+    }
+    last = now;
+    start();
   }
-  let frame;
-  function schedule() {
-    if (frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; syncPosition(); });
-  }
-  track.addEventListener("scroll", schedule, { passive:true });
-  window.addEventListener("resize", schedule);
-  syncPosition();
+  function start() { if (!frame && visible && !motion.matches && !document.hidden) frame=requestAnimationFrame(tick); }
+  const pause = () => { resumeAt=performance.now()+3000; };
+  let drag;
+  track.addEventListener("pointerdown", e => {
+    pressed=true; pause();
+    if (e.pointerType==="mouse") drag={x:e.clientX, left:track.scrollLeft, moved:false};
+  });
+  track.addEventListener("dragstart", e=>e.preventDefault());
+  window.addEventListener("pointermove", e=>{
+    if (!pressed || !drag) return;
+    if (Math.abs(e.clientX-drag.x)>5) drag.moved=true;
+    if (drag.moved) track.scrollLeft=drag.left+drag.x-e.clientX;
+  });
+  track.addEventListener("click", e=>{if(drag?.moved){e.preventDefault();e.stopImmediatePropagation();}},true);
+  function release(){if(pressed){pressed=false;pause();setTimeout(()=>{drag=null;},0);}}
+  window.addEventListener("pointerup",release);
+  window.addEventListener("pointercancel",release);
+  track.addEventListener("wheel",pause,{passive:true});
+  track.addEventListener("touchend",pause,{passive:true});
+  dialog.addEventListener("close",pause);
+  motion.addEventListener("change",start);
+  document.addEventListener("visibilitychange",start);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start();}).observe(track);
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
