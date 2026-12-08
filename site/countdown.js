@@ -1,7 +1,11 @@
 (() => {
-  const clocks = Array.from(document.querySelectorAll(".digits"), clock => {
-    clock.hidden = false;
-    return Array.from(clock.querySelectorAll("[data-unit]"));
+  const template = document.getElementById("timer-template");
+  const clocks = Array.from(document.querySelectorAll(".timer-card"), card => {
+    const parts = template.content.cloneNode(true);
+    const units = Array.from(parts.querySelectorAll("[data-unit]"));
+    card.prepend(parts.querySelector(".timer-title"));
+    card.append(parts);
+    return units;
   });
   let timeout;
   function tick() {

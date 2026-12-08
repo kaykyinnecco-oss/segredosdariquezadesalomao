@@ -9,7 +9,7 @@
         observer.unobserve(entry.target);
       }
     }, { rootMargin: "600px 0px" });
-    const media = document.querySelectorAll(".print-surface, .reader-screen, #usage-gallery, .sg-frame");
+    const media = document.querySelectorAll(".reader-screen");
     for (const surface of media) {
       if (surface.getBoundingClientRect().top <= innerHeight + 600) continue;
       surface.classList.add("media-pending");
