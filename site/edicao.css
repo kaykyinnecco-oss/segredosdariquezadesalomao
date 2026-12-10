@@ -1,0 +1,60 @@
+/* Book jacket and sewn page block, built from the original artwork. */
+.collection-hero {background:radial-gradient(ellipse at 50% 62%,#275144,#112e25 58%,#0c211a);color:#fcf6e7;text-align:center;padding:26px 18px 24px}
+.hero-inner {max-width:720px;margin:auto}
+.imprint {display:flex;align-items:center;justify-content:center;gap:12px;color:#e7cd93;font:600 11px/1.4 system-ui;letter-spacing:.22em}
+.imprint::before,.imprint::after {content:"";width:30px;height:1px;background:#b29765}
+.collection-hero #title {font:500 clamp(28px,7.7vw,48px)/1.05 Georgia,serif;letter-spacing:-.017em;max-width:23ch;margin:15px auto 9px;color:inherit;text-wrap:balance}
+.collection-hero em {color:#edd49f;font-weight:normal}
+.collection-hero .lead {font-size:clamp(15px,2vw,18px);line-height:1.42;color:#e1e9de;max-width:52ch;margin:0 auto}
+.book-scene {position:relative;width:min(95%,520px);aspect-ratio:1.65;margin:8px auto 16px;isolation:isolate}
+.book-scene::before {content:"";position:absolute;inset:80% 12% 5%;background:#06130ed9;filter:blur(12px);border-radius:50%}
+.bound {position:absolute;top:7%;left:18%;width:34%;aspect-ratio:1055/1491;transform:perspective(650px) rotateY(-17deg) rotateZ(-7deg);border-radius:3px;background:#15130f;box-shadow:2px 2px #aa976a,4px 5px #ccbfa4,6px 6px #897b61,8px 8px #cabd9f,10px 10px #1f201a,12px 16px 15px #06120b88}
+.bound img,.spread img {display:block;width:100%;height:100%;border-radius:inherit}
+.bound::after {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#1118,transparent 3%,#ffe4ab40 4%,#120d084f 5%,transparent 8%,transparent 97%,#fff2)}
+.spread {position:relative;display:flex;aspect-ratio:1.4;background:#312d20;padding:3px 4px 5px;gap:2px;border-radius:5px;transform:perspective(850px) rotateX(12deg) rotateZ(2deg);box-shadow:1px 2px #e1d2b8,2px 4px #9f927b,3px 6px #e8dbc2,4px 8px #494434,5px 13px 15px #17251944}
+.spread>div {width:50%;position:relative;overflow:hidden;border-radius:2px}
+.spread>div::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 81%,#43352244)}
+.spread>div+div::after {background:linear-gradient(90deg,#43352255,transparent 18%)}
+.spread::after {content:"";position:absolute;width:4%;top:4%;bottom:4%;left:48%;background:repeating-linear-gradient(165deg,transparent 0 7px,#302e28 7px 9px,#d7c99e 9px 10px,transparent 10px 15px);border-radius:4px}
+.book-scene .spread {position:absolute;right:4%;width:58%;bottom:13%;transform:perspective(520px) rotateY(-18deg) rotateX(17deg) rotateZ(8deg)}
+.collection-hero .buy {width:min(100%,355px);font-size:15px;min-height:50px;text-transform:uppercase;letter-spacing:.02em;margin:auto}
+.security {display:flex;align-items:center;justify-content:center;gap:5px;margin:9px 0 0;color:#e2e7da;font-size:12px}
+.security svg {width:14px;height:14px}
+@media(prefers-reduced-motion:no-preference){.book-scene {animation:book-float 7s ease-in-out infinite}@keyframes book-float{50%{transform:translateY(-3px)}}}
+.chapter,.material-real,#feedback,.story,.closing,.help,.format-note {text-align:center}
+.chapter {padding:clamp(22px,3vw,36px) 18px}
+.chapter h2,.material-real h2,.story h2,main #feedback-title,.closing h2 {font:500 clamp(23px,5.9vw,34px)/1.12 Georgia,serif;color:#163e30;text-wrap:balance;letter-spacing:-.015em;margin:0 auto 10px}
+.chapter p {font-size:16px;line-height:1.5;max-width:58ch;margin:0 auto}
+.identify {background:#f6f1e6;border-bottom:1px solid #e4dac6}
+.identify h2 {max-width:34ch}
+.sample-spread {max-width:390px;width:82%;margin:10px auto 15px}
+.sample-spread figcaption,.format-note {font-size:13px;line-height:1.4;color:#4e6055;margin:16px auto 4px}
+.digital-sample summary {width:fit-content;padding:12px 18px;margin:4px auto 0;color:#175437;cursor:pointer;font-weight:650}
+.learn {background:#12372a;color:#fff}
+.learn h2 {color:#fcf4df}
+.learn ul {display:grid;grid-template-columns:1fr 1fr;max-width:680px;text-align:left;gap:12px;margin:16px auto 0;padding:0;list-style:none}
+.learn li {display:flex;align-items:start;gap:8px;font-size:15px;line-height:1.35}
+.learn .icon {width:17px;height:17px;color:#e4c782;flex:none}
+main .real-photo {flex-basis:clamp(155px,49vw,224px)}
+main .real-gallery {scrollbar-width:thin;scroll-padding-inline:2px;gap:10px}
+.story p {margin-inline:auto}
+main .gallery-strip.prints {--frame-height:clamp(310px,80vw,395px)}
+main .story,.material-real {background:#fffdf9}
+.format-note {margin:12px auto 8px;padding-inline:16px}
+.team {background:#f7f3ea}
+.team-card {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(90px,180px) 1fr;align-items:center;gap:22px;max-width:740px;margin:auto;padding:20px;text-align:left;background:#14372a;color:#edf4e9;border:1px solid #8f8057;border-radius:18px;box-shadow:0 9px 24px #19372a17}
+.team-card>img {width:100%;height:auto;border-radius:10px}
+.team-card h2 {color:#fff3d6;font-size:25px}
+.team-wa,.team-mail {display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:white;font-size:14px}
+.team-wa {gap:8px;border:1px solid #839d8b;padding:6px 12px;border-radius:9px;margin:10px 8px 0 0}
+.team-wa svg,.watermark svg {width:20px;height:20px}
+.watermark {z-index:-1;position:absolute;bottom:0;right:0;font-size:32px;font-weight:bold;opacity:.055}
+@media(max-width:520px){.team-card {display:block;text-align:center}.team-card>img {width:94px;margin:0 auto 10px}.team-mail {display:flex}.collection-hero #title {font-size:clamp(27px,7.8vw,32px)}}
+.gallery-controls {display:flex;align-items:center;justify-content:center;gap:12px;color:#526457;font:600 12px/1 system-ui}
+.gallery-controls[hidden] {display:none}
+.gallery-controls button {background:transparent;color:#234c39;border:0;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+.gallery-controls button:disabled {opacity:.35;cursor:default}
+.sample-spread a {display:block;height:100%;cursor:zoom-in}
+.spread::after,.spread>div::after {pointer-events:none}
+.collection-hero .lead {font-weight:400}
+.book-scene {left:-3%}
