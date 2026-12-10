@@ -1,0 +1,72 @@
+/* Reading rhythm and the shared surfaces of the collection. */
+.launch-strip,.bonus-badge {background:#103c2e;color:white;text-align:center;font-weight:700}
+.launch-strip {padding:9px 16px;font-size:14px;letter-spacing:.035em}
+.micro,.deliverables,.pain-points {list-style:none;padding:0}
+.micro {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:10px 0 17px}
+.micro li,.bonus-badge {display:inline-flex;align-items:center;gap:6px}
+.micro li {font-size:14px;font-weight:600;color:var(--deep)}
+.micro svg,.bonus-badge svg {width:18px;height:18px;flex:none}
+.hero-assurance .hero-trust {display:block;white-space:normal;text-align:center;text-wrap:balance;font-size:14px;line-height:1.5}
+.quick-benefits .wrap,.deliverables,.examples,.practice {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-benefits article,.deliverables li,#bonus .bonus {background:#103b2d;color:white;border-radius:16px;padding:16px}
+.quick-benefits article {display:grid;align-content:start;gap:3px}
+.quick-benefits svg {color:#e5c68a;width:24px;height:24px;margin-bottom:4px}
+.quick-benefits span,.bonus-badge,.price-example {font-size:14px}
+.story .wrap {max-width:970px}
+.story h2,#bonus h2 {color:var(--deep);text-wrap:balance;margin:0 0 16px}
+.story h3 {margin:24px 0 12px}
+.story p {max-width:66ch;margin:6px 0;font-size:16px;line-height:1.5}
+.pain-points {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pain-points li,.examples article,.practice li,.creator {background:white;border:1px solid #dde6df;border-radius:16px;padding:16px;box-shadow:0 5px 16px #133c2b0c}
+.story .takeaway {border-left:3px solid #af914e;padding-left:15px;font-weight:700;color:var(--deep)}
+.examples article {display:flex;align-items:center;gap:12px}
+.examples img {width:clamp(72px,16vw,100px);height:auto;border-radius:4px}
+.examples h4,.examples p {margin:0}
+.deliverables {margin:0 0 12px}
+#bonus .bonus h3,#bonus .bonus .bonus-description {color:white}
+#bonus .bonus .eyebrow {color:#efd58e}
+.bonus-badge {border-radius:20px;padding:6px 12px;margin:12px 0 0}
+.plan-body>.bonus-badge {margin:0}
+.practice {counter-reset:pratica;padding:0;list-style:none}
+.practice li {counter-increment:pratica;font-weight:700;color:var(--deep)}
+.practice li::before {content:counter(pratica) ". ";color:#906a25}
+.creator {display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:20px}
+.creator>img {width:100%;height:auto;border-radius:12px}
+.contacts {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.contacts a {border:1px solid #b9cdc0;color:var(--deep);font-weight:600;border-radius:10px;padding:12px;text-align:center;overflow-wrap:anywhere}
+.price-example {line-height:1.5;margin:6px auto;max-width:42ch}
+.real-gallery,#feedback-gallery {overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+#feedback-gallery .gallery-track {animation:none}
+.gallery-group img {scroll-snap-align:start}
+.story .real-gallery {margin-top:14px}
+@media(max-width:767px){
+  body {font-size:16px;line-height:1.5}
+  .edition-heading #title {font-size:clamp(28px,8vw,34px)}
+  main h2,main .section-title,#offer-title {font-size:clamp(22px,5.8vw,24px)}
+  main .edition-section {padding-block:22px}
+  .edition-hero .edition-action .edition-deck {font-size:16px;line-height:1.5;margin:0 auto 6px}
+  .quick-benefits .wrap,.deliverables,.practice,.examples,.pain-points,.creator {grid-template-columns:1fr}
+  .quick-benefits article {grid-template-columns:28px 1fr;column-gap:10px;padding:12px 16px}
+  .quick-benefits svg {grid-row:span 2;align-self:center}
+  .contacts a {width:100%;min-height:52px}
+  main .buy[data-buy],#purchase-dock .buy {min-height:52px}
+  .sealed-action,.plan-payment .buy {width:100%}
+  .sealed-action .buy {flex:1;min-width:0}
+  #purchase-dock small,.plan-extras small,.plan-payment .pay-note,.plan-extras .eyebrow,.footer,.footer a,main small,.support-card small,.collection-guarantee span,.plan-book .plan-label,.plan-card .plan-head,.plan-payment .prices,.pay-note,.support-card span,.bonus .eyebrow {font-size:14px}
+  .reader-toggle,.footer a,.team-contact {min-height:44px}
+  .footer a {display:inline-flex;align-items:center}
+  main .plan-book .included-list li {font-size:16px;line-height:1.45}
+}
+#bonus-list .eyebrow {font-size:14px}
+#bonus-list .bonus-description {font-size:16px;line-height:1.5}
+#bonus-list .bonus {padding:16px}
+.closing .bonus-badge {margin:0 auto 16px}
+.real-gallery {scrollbar-width:thin;scrollbar-color:#739684 #ecf1ee}
+.real-gallery::-webkit-scrollbar {display:block;height:6px}
+.real-gallery::-webkit-scrollbar-thumb {background:#739684;border-radius:4px}
+.story .real-gallery {min-width:0}
+@media(max-width:767px){
+  .examples article {padding:16px}
+  .edition-section .support-card,.closing .team-contact {min-height:52px}
+}
+.plan-card .plan-head,.plan-card .plan-label,.plan-card .prices,.plan-card .prices s,.plan-extras small,.plan-payment .pay-note,.pay-note,.collection-guarantee span,#purchase-dock small {font-size:14px}
