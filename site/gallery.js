@@ -130,7 +130,7 @@
       if (toggle) toggle.hidden = reduced.matches;
       play();
     };
-    if (device || track.closest(".material-real")) {
+    if (device) {
       const controls = document.createElement("div");
       controls.className = "gallery-controls";
       function button(label, glyph, direction) {
@@ -142,7 +142,7 @@
         controls.append(el);
       }
       button("Imagem anterior", "←", -1);
-      if (position) controls.append(position);
+      controls.append(position);
       button("Próxima imagem", "→", 1);
       track.after(controls);
     }
