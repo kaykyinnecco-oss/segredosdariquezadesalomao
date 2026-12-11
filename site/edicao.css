@@ -14,7 +14,7 @@
 .chapter {padding:clamp(22px,3vw,36px) 18px}
 .chapter h2,.material-real h2,.story h2,main #feedback-title,.closing h2 {font:500 clamp(23px,5.9vw,34px)/1.12 Georgia,serif;color:#163e30;text-wrap:balance;letter-spacing:-.015em;margin:0 auto 10px}
 .chapter p {font-size:16px;line-height:1.5;max-width:58ch;margin:0 auto}
-.identify {background:#f6f1e6;border-bottom:1px solid #e4dac6}
+.identify {background:var(--white);border-bottom:1px solid var(--line)}
 .identify h2 {max-width:34ch}
 .sample-spread {max-width:390px;width:82%;margin:10px auto 15px}
 .sample-spread figcaption,.format-note {font-size:13px;line-height:1.4;color:#4e6055;margin:16px auto 4px}
@@ -28,9 +28,9 @@ main .real-photo {flex-basis:clamp(155px,49vw,224px)}
 main .real-gallery {scrollbar-width:thin;scroll-padding-inline:2px;gap:10px}
 .story p {margin-inline:auto}
 main .gallery-strip.prints {--frame-height:clamp(310px,80vw,395px)}
-main .story,.material-real {background:#fffdf9}
+main .story,.material-real {background:var(--white)}
 .format-note {margin:12px auto 8px;padding-inline:16px}
-.team {background:#f7f3ea}
+.team {background:var(--white)}
 .team-card {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(90px,180px) 1fr;align-items:center;gap:22px;max-width:740px;margin:auto;padding:20px;text-align:left;background:#14372a;color:#edf4e9;border:1px solid #8f8057;border-radius:18px;box-shadow:0 9px 24px #19372a17}
 .team-card>img {width:100%;height:auto;border-radius:10px}
 .team-card h2 {color:#fff3d6;font-size:25px}
@@ -63,7 +63,8 @@ body,body * {font-family:"Plus Jakarta Sans",sans-serif !important}
 
 .book-scene img,.sample-spread img {display:block;width:100%;height:auto}
 .sample-spread {width:min(100%,500px);margin:14px auto 10px}
-.sample-spread img {border-radius:14px}
+.sample-spread img {background:transparent}
+@media(prefers-reduced-motion:no-preference){.sample-spread img {animation:book-float 8s ease-in-out infinite}}
 .team-card {background:#103b30;box-shadow:0 14px 32px -14px #132d2266;border-color:#56735f}
 .team-card .team-wa,.team-card .team-mail {text-decoration:none}
 .team-wa {background:#f4f4e8;color:#16392b;border:1px solid #d6cbab;font-weight:700;transition:background .18s}
@@ -71,7 +72,7 @@ body,body * {font-family:"Plus Jakarta Sans",sans-serif !important}
 .team-mail:hover {color:#f1dcab}
 .plan-body {text-align:center;padding:12px clamp(12px,3vw,20px)}
 .plan-card .plan-head {padding:7px 10px;font-size:13px;letter-spacing:.06em;font-weight:800}
-.plan-body .bonus-badge {background:#fbf4de;color:#493b1b;border:1px solid #cdb779;font-size:12px;letter-spacing:.055em;font-weight:700;margin:0 auto 9px}
+
 .plan-card #offer-title {font-size:clamp(21px,5.6vw,26px);font-weight:800;line-height:1.15;margin:0 auto 5px}
 .plan-book {max-width:425px;margin:auto;grid-template-columns:clamp(58px,17vw,85px) minmax(0,1fr);gap:14px;text-align:left}
 .plan-book .included-list li {font-size:14px;line-height:1.4}
@@ -97,3 +98,50 @@ main .real-photo img {object-fit:contain}
 .reader-device {margin-bottom:44px}
 @media(max-width:767px){.collection-hero #title {font-size:clamp(28px,7.5vw,32px)}}
 @media(prefers-reduced-motion:reduce){.book-scene,.buy::after {animation:none!important}.team-wa {transition:none}}
+
+.help .help-inner {
+  display: block;
+  width: min(calc(100% - 24px), 620px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+.help .faq, .help .guarantee-card {width:100%;margin-inline:auto}
+.help .faq .section-title {text-align:center}
+#oferta-suporte {
+  width: min(calc(100% - 32px), 390px);
+  margin: 12px auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+  text-align: left;
+}
+.closing.edition-section h2, .closing .pay-note, .closing .payment-label {color:var(--white)}
+.plan-card {--offer-green:#08783c;border-color:var(--offer-green)}
+.offer-collection {display:block;width:min(78%,284px);height:auto;margin:0 auto 5px}
+.plan-card .bonus-value {
+  display:table;margin:7px auto 10px;padding:5px 15px;border-radius:100px;
+  color:white;background:var(--offer-green);font-size:14px;font-weight:800;
+  line-height:1.35;box-shadow:0 3px 9px #08783c28;
+}
+.plan-card .offer-benefits {
+  width:fit-content;max-width:100%;margin:0 auto 8px;text-align:left;gap:4px;
+}
+.offer-benefits li {align-items:flex-start;font-size:14px;line-height:1.35}
+.offer-benefits .icon {margin-top:2px}
+.plan-extras {border-top:1px solid var(--line);padding-block:6px}
+.plan-card .plan-body {padding-block:8px}
+.plan-card .plan-payment {padding-block:5px 0}
+.plan-payment .prices {line-height:1.15}
+.plan-card .collection-trust {margin-top:4px}
+main .real-gallery, #feedback-gallery, .reader-screen {
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding-inline:0;
+  scroll-snap-type:x mandatory;overflow-anchor:none;cursor:grab;
+}
+main .real-gallery {max-width:928px;margin-inline:auto}
+main .real-gallery::-webkit-scrollbar, #feedback-gallery::-webkit-scrollbar,
+.reader-screen::-webkit-scrollbar {display:none}
+main .real-gallery.dragging, #feedback-gallery.dragging, .reader-screen.dragging {
+  scroll-snap-type:none;cursor:grabbing;user-select:none;
+}
+main .real-gallery img, #feedback-gallery img, .reader-screen img {user-select:none;-webkit-user-drag:none}
+.gallery-controls span {min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+.gallery-controls button[hidden], .reader-toggle[hidden] {display:none}

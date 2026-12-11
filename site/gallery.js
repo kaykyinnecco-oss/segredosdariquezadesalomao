@@ -14,70 +14,164 @@
     });
   }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  for (const track of document.querySelectorAll(".real-gallery, #feedback-gallery, .reader-screen")) {
-    const slides = [...track.querySelectorAll(".real-photo, .gallery-group img, .reader-pages img")];
-    const device = track.closest(".reader-device");
-    const toggle = device?.querySelector(".reader-toggle");
+  function enableCarousel(track) {
+    const originals = [...track.querySelectorAll(".real-photo, .gallery-group img, .reader-pages img")];
+    if (originals.length < 2) return;
+    const parent = originals[0].parentElement;
+    const count = originals.length;
+    function copies() {
+      return originals.map(original => {
+        const copy = original.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.dataset.copy = "";
+        for (const link of copy.querySelectorAll("a")) link.tabIndex = -1;
+        return copy;
+      });
+    }
+    parent.prepend(...copies());
+    parent.append(...copies());
+    const slides = [...parent.children];
     const controls = document.createElement("div");
     controls.className = "gallery-controls";
-    const position = document.createElement("span");
-    let timer, visible = false, pressed = false, hover = false, paused = false;
-    const end = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-    const index = () => slides.reduce((best, slide, i) =>
-      Math.abs(slide.getBoundingClientRect().left - track.getBoundingClientRect().left) <
-      Math.abs(slides[best].getBoundingClientRect().left - track.getBoundingClientRect().left) ? i : best, 0);
-    function advance(direction, loop = false) {
-      const target = loop && end() ? 0 : Math.max(0, Math.min(slides.length - 1, index() + direction));
-      const delta = slides[target].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
-      track.scrollTo({left:delta, behavior:reduced.matches ? "instant" : "smooth"});
+    function button(label, glyph, click) {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.setAttribute("aria-label", label);
+      el.textContent = glyph;
+      el.addEventListener("click", click);
+      controls.append(el);
+      return el;
     }
+    const position = document.createElement("span");
+    let active = 0, visible = false, paused = false, pointer = null, dragging = false;
+    let startX, startLeft, timer, settle, suppressClick = false, offsets = [];
+    const device = track.closest(".reader-device");
+    const interval = track.id === "feedback-gallery" ? 6400 : 3700;
+    const logical = index => ((index % count) + count) % count;
     function schedule() {
       clearTimeout(timer);
-      if (!visible || document.hidden || dialog.open || reduced.matches || paused || pressed || hover ||
-          track.id === "feedback-gallery" || controls.hidden ||
-          track.matches(":focus-within") || controls.matches(":focus-within")) return;
-      timer = setTimeout(() => advance(1, true), device ? 11500 : 7800);
+      if (visible && !paused && !reduced.matches && pointer === null && !document.hidden && !dialog.open) {
+        timer = setTimeout(() => move(1), interval);
+      }
+    }
+    function nearest() {
+      return offsets.reduce((best, value, i) =>
+        Math.abs(value - track.scrollLeft) < Math.abs(offsets[best] - track.scrollLeft) ? i : best, 0);
+    }
+    function move(direction) {
+      if (!offsets.length) return;
+      clearTimeout(timer);
+      const next = Math.min(slides.length - 1, Math.max(0, nearest() + direction));
+      track.scrollTo({left: offsets[next], behavior: reduced.matches ? "instant" : "smooth"});
+      schedule();
+    }
+    function measure() {
+      if (!track.clientWidth) return;
+      const first = slides[0].getBoundingClientRect().left;
+      offsets = slides.map(slide => slide.getBoundingClientRect().left - first);
+      track.scrollTo({left:offsets[count + active], behavior:"instant"});
+      update();
     }
     function update() {
-      controls.hidden = track.scrollWidth <= track.clientWidth + 1;
-      controls.firstElementChild.disabled = track.scrollLeft < 2;
-      controls.lastElementChild.disabled = end();
-      position.textContent = (index() + 1) + " / " + slides.length;
-      schedule();
+      if (!offsets.length) return;
+      active = logical(nearest());
+      position.textContent = (active + 1) + " / " + count;
+      clearTimeout(timer);
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (pointer !== null) return;
+        const index = nearest();
+        if (index < count || index >= 2 * count) {
+          // Both positions show the same sequence, including the next visible photograph.
+          track.scrollTo({left:track.scrollLeft + offsets[count + logical(index)] - offsets[index], behavior:"instant"});
+        }
+        schedule();
+      }, 150);
     }
-    for (const dir of [-1,1]) {
-      const arrow = document.createElement("button");
-      arrow.type = "button";
-      arrow.textContent = dir < 0 ? "←" : "→";
-      arrow.setAttribute("aria-label", dir < 0 ? "Imagem anterior" : "Próxima imagem");
-      arrow.addEventListener("click", () => advance(dir));
-      controls.append(arrow);
-      if (dir < 0) controls.append(position);
-    }
-    track.after(controls);
-    if (toggle) toggle.addEventListener("click", () => {
+    button("Imagem anterior", "←", () => move(-1));
+    controls.append(position);
+    const toggle = device?.querySelector(".reader-toggle") || button("Pausar reprodução", "Ⅱ", togglePause);
+    if (device) toggle.addEventListener("click", togglePause);
+    function togglePause() {
       paused = !paused;
-      device.toggleAttribute("data-paused", paused);
-      toggle.setAttribute("aria-label", paused ? "Retomar rolagem das páginas" : "Pausar rolagem das páginas");
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.setAttribute("aria-label", paused ? "Retomar reprodução" : "Pausar reprodução");
+      if (device) device.toggleAttribute("data-paused", paused);
+      else toggle.textContent = paused ? "▷" : "Ⅱ";
       schedule();
-    });
-    for (const el of [controls,track]) {
-      el.addEventListener("pointerenter", e => {hover = e.pointerType === "mouse"; schedule()});
-      el.addEventListener("pointerleave", () => {hover = false; schedule()});
-      el.addEventListener("focusin", () => clearTimeout(timer));
-      el.addEventListener("focusout", () => setTimeout(schedule, 0));
     }
-    track.addEventListener("pointerdown", () => {pressed = true; schedule()});
-    const release = () => {pressed = false; schedule()};
+    toggle.setAttribute("aria-pressed", "false");
+    const motionChanged = () => {toggle.hidden = reduced.matches; schedule()};
+    button("Próxima imagem", "→", () => move(1));
+    track.after(controls);
+    track.tabIndex = 0;
+    track.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    track.addEventListener("dragstart", event => event.preventDefault());
+    track.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      clearTimeout(timer);
+      pointer = event.pointerId;
+      startX = event.clientX;
+      startLeft = track.scrollLeft;
+      suppressClick = false;
+    });
+    track.addEventListener("pointermove", event => {
+      if (event.pointerId !== pointer || event.pointerType !== "mouse") return;
+      const delta = event.clientX - startX;
+      if (!dragging && Math.abs(delta) < 5) return;
+      if (!dragging) {
+        dragging = true;
+        track.classList.add("dragging");
+        track.setPointerCapture(pointer);
+      }
+      track.scrollLeft = startLeft - delta;
+    });
+    function release(event) {
+      if (pointer !== event.pointerId) return;
+      pointer = null;
+      if (dragging) {
+        dragging = false;
+        suppressClick = true;
+        track.classList.remove("dragging");
+        track.scrollTo({left:offsets[nearest()], behavior:reduced.matches ? "instant" : "smooth"});
+      }
+      update();
+    }
     window.addEventListener("pointerup", release);
     window.addEventListener("pointercancel", release);
+    track.addEventListener("click", event => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = false;
+    }, true);
     track.addEventListener("scroll", update, {passive:true});
-    reduced.addEventListener("change", schedule);
+    reduced.addEventListener("change", motionChanged);
+    motionChanged();
     document.addEventListener("visibilitychange", schedule);
     new MutationObserver(schedule).observe(dialog,{attributes:true,attributeFilter:["open"]});
-    new ResizeObserver(update).observe(track);
-    new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; schedule()}).observe(track);
-    update();
+    new ResizeObserver(measure).observe(track);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) requestAnimationFrame(measure);
+      schedule();
+    }, {threshold:0.15}).observe(track);
+    measure();
+  }
+  // Wait until the gallery approaches the viewport before requesting its loop images.
+  const approaching = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      approaching.unobserve(entry.target);
+      enableCarousel(entry.target);
+    }
+  }, {rootMargin:"350px 0px"});
+  for (const track of document.querySelectorAll(".real-gallery, #feedback-gallery, .reader-screen")) {
+    approaching.observe(track);
   }
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
