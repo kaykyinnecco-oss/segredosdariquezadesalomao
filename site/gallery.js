@@ -31,16 +31,6 @@
     parent.prepend(...copies());
     parent.append(...copies());
     const slides = [...parent.children];
-    const controls = document.createElement("div");
-    controls.className = "gallery-controls";
-    function button(label, glyph, click) {
-      const el = document.createElement("button");
-      el.type = "button";
-      el.setAttribute("aria-label", label);
-      el.textContent = glyph;
-      el.addEventListener("click", click);
-      controls.append(el);
-    }
     const device = track.closest(".reader-device");
     const position = device ? document.createElement("span") : null;
     const pixelsPerSecond = 80;
@@ -118,10 +108,8 @@
       showPosition();
       play();
     }
-    button("Imagem anterior", "←", () => move(-1));
     const toggle = device?.querySelector(".reader-toggle");
     if (device) {
-      controls.append(position);
       toggle.setAttribute("aria-pressed", "false");
       toggle.addEventListener("click", togglePause);
     } else {
@@ -142,8 +130,22 @@
       if (toggle) toggle.hidden = reduced.matches;
       play();
     };
-    button("Próxima imagem", "→", () => move(1));
-    track.after(controls);
+    if (device || track.closest(".material-real")) {
+      const controls = document.createElement("div");
+      controls.className = "gallery-controls";
+      function button(label, glyph, direction) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.setAttribute("aria-label", label);
+        el.textContent = glyph;
+        el.addEventListener("click", () => move(direction));
+        controls.append(el);
+      }
+      button("Imagem anterior", "←", -1);
+      if (position) controls.append(position);
+      button("Próxima imagem", "→", 1);
+      track.after(controls);
+    }
     track.tabIndex = 0;
     track.addEventListener("keydown", event => {
       if (!device && !reduced.matches && event.key === " " && event.target === track) {
