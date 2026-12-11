@@ -43,77 +43,121 @@
       return el;
     }
     const position = document.createElement("span");
-    let active = 0, visible = false, paused = false, pointer = null, dragging = false;
-    let startX, startLeft, timer, settle, suppressClick = false, offsets = [];
     const device = track.closest(".reader-device");
-    const interval = track.id === "feedback-gallery" ? 6400 : 3700;
+    const pixelsPerSecond = 80;
+    let active = -1, visible = false, paused = false, touching = false;
+    let pointer = null, dragging = false, suppressClick = false;
+    let startX, startLeft, frame, timer, settle, offsets = [], cycle = 0;
     const logical = index => ((index % count) + count) % count;
-    function schedule() {
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = null;
       clearTimeout(timer);
-      if (visible && !paused && !reduced.matches && pointer === null && !document.hidden && !dialog.open) {
-        timer = setTimeout(() => move(1), interval);
+    }
+    function wrapped(left) {
+      // All three copies share the same measured length, including their gaps.
+      const phase = (left - offsets[count]) % cycle;
+      return offsets[count] + (phase < 0 ? phase + cycle : phase);
+    }
+    function play() {
+      stop();
+      if (!visible || !cycle || paused || touching || pointer !== null ||
+          reduced.matches || document.hidden || dialog.open || settle ||
+          (!device && track.querySelector("a:focus-visible"))) return;
+      if (device) {
+        timer = setTimeout(() => move(1), 3700);
+        return;
       }
+      const start = performance.now();
+      const from = track.scrollLeft;
+      function tick(now) {
+        // Absolute time preserves fractional pixels on both 60 and 120 Hz displays.
+        track.scrollLeft = wrapped(from + Math.max(0, now - start) * pixelsPerSecond / 1000);
+        frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
     }
     function nearest() {
+      const left = track.scrollLeft;
       return offsets.reduce((best, value, i) =>
-        Math.abs(value - track.scrollLeft) < Math.abs(offsets[best] - track.scrollLeft) ? i : best, 0);
+        Math.abs(value - left) < Math.abs(offsets[best] - left) ? i : best, 0);
+    }
+    function showPosition() {
+      const index = logical(nearest());
+      if (index === active) return;
+      active = index;
+      position.textContent = (active + 1) + " / " + count;
+    }
+    function afterInteraction() {
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        settle = null;
+        if (!cycle || touching || pointer !== null) return;
+        const left = track.scrollLeft;
+        if (left < offsets[count] || left >= offsets[2 * count]) {
+          track.scrollTo({left:wrapped(left), behavior:"instant"});
+        }
+        play();
+      }, 180);
     }
     function move(direction) {
-      if (!offsets.length) return;
-      clearTimeout(timer);
+      if (!cycle) return;
+      stop();
       const next = Math.min(slides.length - 1, Math.max(0, nearest() + direction));
-      track.scrollTo({left: offsets[next], behavior: reduced.matches ? "instant" : "smooth"});
-      schedule();
+      track.scrollTo({left:offsets[next], behavior:reduced.matches ? "instant" : "smooth"});
+      afterInteraction();
     }
     function measure() {
       if (!track.clientWidth) return;
+      const phase = cycle ? (wrapped(track.scrollLeft) - offsets[count]) / cycle : 0;
       const first = slides[0].getBoundingClientRect().left;
       offsets = slides.map(slide => slide.getBoundingClientRect().left - first);
-      track.scrollTo({left:offsets[count + active], behavior:"instant"});
-      update();
-    }
-    function update() {
-      if (!offsets.length) return;
-      active = logical(nearest());
-      position.textContent = (active + 1) + " / " + count;
-      clearTimeout(timer);
-      clearTimeout(settle);
-      settle = setTimeout(() => {
-        if (pointer !== null) return;
-        const index = nearest();
-        if (index < count || index >= 2 * count) {
-          // Both positions show the same sequence, including the next visible photograph.
-          track.scrollTo({left:track.scrollLeft + offsets[count + logical(index)] - offsets[index], behavior:"instant"});
-        }
-        schedule();
-      }, 150);
+      cycle = offsets[2 * count] - offsets[count];
+      track.scrollTo({left:offsets[count] + phase * cycle, behavior:"instant"});
+      showPosition();
+      play();
     }
     button("Imagem anterior", "←", () => move(-1));
     controls.append(position);
-    const toggle = device?.querySelector(".reader-toggle") || button("Pausar reprodução", "Ⅱ", togglePause);
+    const toggle = device?.querySelector(".reader-toggle") || button("Pausar reprodução", "Pausar reprodução", togglePause);
     if (device) toggle.addEventListener("click", togglePause);
+    else {
+      toggle.className = "gallery-motion-toggle";
+      track.dataset.continuous = "";
+      track.setAttribute("aria-keyshortcuts", "Space");
+    }
     function togglePause() {
       paused = !paused;
       toggle.setAttribute("aria-pressed", String(paused));
-      toggle.setAttribute("aria-label", paused ? "Retomar reprodução" : "Pausar reprodução");
+      const label = paused ? "Retomar reprodução" : "Pausar reprodução";
+      toggle.setAttribute("aria-label", label);
       if (device) device.toggleAttribute("data-paused", paused);
-      else toggle.textContent = paused ? "▷" : "Ⅱ";
-      schedule();
+      else toggle.textContent = label;
+      play();
     }
     toggle.setAttribute("aria-pressed", "false");
-    const motionChanged = () => {toggle.hidden = reduced.matches; schedule()};
+    const motionChanged = () => {toggle.hidden = reduced.matches; play()};
     button("Próxima imagem", "→", () => move(1));
     track.after(controls);
     track.tabIndex = 0;
     track.addEventListener("keydown", event => {
-      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      event.preventDefault();
-      move(event.key === "ArrowLeft" ? -1 : 1);
+      if (!device && !reduced.matches && event.key === " " && event.target === track) {
+        event.preventDefault();
+        if (!event.repeat) togglePause();
+      } else if (["ArrowLeft", "ArrowRight"].includes(event.key)) {
+        event.preventDefault();
+        move(event.key === "ArrowLeft" ? -1 : 1);
+      }
     });
+    if (!device) {
+      track.addEventListener("focusin", play);
+      track.addEventListener("focusout", () => queueMicrotask(play));
+    }
     track.addEventListener("dragstart", event => event.preventDefault());
     track.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.button !== 0) return;
-      clearTimeout(timer);
+      stop();
       pointer = event.pointerId;
       startX = event.clientX;
       startLeft = track.scrollLeft;
@@ -128,7 +172,7 @@
         track.classList.add("dragging");
         track.setPointerCapture(pointer);
       }
-      track.scrollLeft = startLeft - delta;
+      track.scrollLeft = !device && cycle ? wrapped(startLeft - delta) : startLeft - delta;
     });
     function release(event) {
       if (pointer !== event.pointerId) return;
@@ -137,29 +181,39 @@
         dragging = false;
         suppressClick = true;
         track.classList.remove("dragging");
-        track.scrollTo({left:offsets[nearest()], behavior:reduced.matches ? "instant" : "smooth"});
+        if (device) track.scrollTo({left:offsets[nearest()], behavior:reduced.matches ? "instant" : "smooth"});
       }
-      update();
+      afterInteraction();
     }
     window.addEventListener("pointerup", release);
     window.addEventListener("pointercancel", release);
+    track.addEventListener("touchstart", () => {touching = true; stop()}, {passive:true});
+    const endTouch = event => {touching = event.touches.length > 0; afterInteraction()};
+    track.addEventListener("touchend", endTouch, {passive:true});
+    track.addEventListener("touchcancel", endTouch, {passive:true});
+    track.addEventListener("wheel", () => {stop(); afterInteraction()}, {passive:true});
     track.addEventListener("click", event => {
       if (!suppressClick) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       suppressClick = false;
     }, true);
-    track.addEventListener("scroll", update, {passive:true});
+    track.addEventListener("scroll", () => {
+      showPosition();
+      if (settle) afterInteraction();
+    }, {passive:true});
     reduced.addEventListener("change", motionChanged);
     motionChanged();
-    document.addEventListener("visibilitychange", schedule);
-    new MutationObserver(schedule).observe(dialog,{attributes:true,attributeFilter:["open"]});
-    new ResizeObserver(measure).observe(track);
+    document.addEventListener("visibilitychange", play);
+    new MutationObserver(play).observe(dialog,{attributes:true,attributeFilter:["open"]});
+    const sizeObserver = new ResizeObserver(measure);
+    sizeObserver.observe(track);
+    if (parent !== track) sizeObserver.observe(parent);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) requestAnimationFrame(measure);
-      schedule();
-    }, {threshold:0.15}).observe(track);
+      if (visible && device) measure();
+      else play();
+    }).observe(track);
     measure();
   }
   // Wait until the gallery approaches the viewport before requesting its loop images.
