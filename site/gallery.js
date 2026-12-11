@@ -1,7 +1,7 @@
 (() => {
   const dialog = document.querySelector("#photo-lightbox");
   if (!dialog) return;
-  for (const track of document.querySelectorAll(".real-gallery, .sample-spread")) {
+  for (const track of document.querySelectorAll(".real-gallery")) {
     track.addEventListener("click", event => {
       const link = event.target.closest("a");
       if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -40,10 +40,9 @@
       el.textContent = glyph;
       el.addEventListener("click", click);
       controls.append(el);
-      return el;
     }
-    const position = document.createElement("span");
     const device = track.closest(".reader-device");
+    const position = device ? document.createElement("span") : null;
     const pixelsPerSecond = 80;
     let active = -1, visible = false, paused = false, touching = false;
     let pointer = null, dragging = false, suppressClick = false;
@@ -84,6 +83,7 @@
         Math.abs(value - left) < Math.abs(offsets[best] - left) ? i : best, 0);
     }
     function showPosition() {
+      if (!position) return;
       const index = logical(nearest());
       if (index === active) return;
       active = index;
@@ -119,25 +119,29 @@
       play();
     }
     button("Imagem anterior", "←", () => move(-1));
-    controls.append(position);
-    const toggle = device?.querySelector(".reader-toggle") || button("Pausar reprodução", "Pausar reprodução", togglePause);
-    if (device) toggle.addEventListener("click", togglePause);
-    else {
-      toggle.className = "gallery-motion-toggle";
+    const toggle = device?.querySelector(".reader-toggle");
+    if (device) {
+      controls.append(position);
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.addEventListener("click", togglePause);
+    } else {
       track.dataset.continuous = "";
       track.setAttribute("aria-keyshortcuts", "Space");
+      track.setAttribute("aria-description", "Pressione Espaço para pausar ou retomar a reprodução.");
     }
     function togglePause() {
       paused = !paused;
-      toggle.setAttribute("aria-pressed", String(paused));
-      const label = paused ? "Retomar reprodução" : "Pausar reprodução";
-      toggle.setAttribute("aria-label", label);
-      if (device) device.toggleAttribute("data-paused", paused);
-      else toggle.textContent = label;
+      if (toggle) {
+        toggle.setAttribute("aria-pressed", String(paused));
+        toggle.setAttribute("aria-label", paused ? "Retomar reprodução" : "Pausar reprodução");
+        device.toggleAttribute("data-paused", paused);
+      }
       play();
     }
-    toggle.setAttribute("aria-pressed", "false");
-    const motionChanged = () => {toggle.hidden = reduced.matches; play()};
+    const motionChanged = () => {
+      if (toggle) toggle.hidden = reduced.matches;
+      play();
+    };
     button("Próxima imagem", "→", () => move(1));
     track.after(controls);
     track.tabIndex = 0;
