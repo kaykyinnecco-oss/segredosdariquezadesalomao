@@ -1,4 +1,4 @@
-/* Book jacket and sewn page block, built from the original artwork. */
+/* Apresentação da coleção. */
 .collection-hero {background:radial-gradient(ellipse at 50% 62%,#275144,#112e25 58%,#0c211a);color:#fcf6e7;text-align:center;padding:26px 18px 24px}
 .hero-inner {max-width:720px;margin:auto}
 .imprint {display:flex;align-items:center;justify-content:center;gap:12px;color:#e7cd93;font:600 11px/1.4 system-ui;letter-spacing:.22em}
@@ -6,17 +6,6 @@
 .collection-hero #title {font:500 clamp(28px,7.7vw,48px)/1.05 Georgia,serif;letter-spacing:-.017em;max-width:23ch;margin:15px auto 9px;color:inherit;text-wrap:balance}
 .collection-hero em {color:#edd49f;font-weight:normal}
 .collection-hero .lead {font-size:clamp(15px,2vw,18px);line-height:1.42;color:#e1e9de;max-width:52ch;margin:0 auto}
-.book-scene {position:relative;width:min(95%,520px);aspect-ratio:1.65;margin:8px auto 16px;isolation:isolate}
-.book-scene::before {content:"";position:absolute;inset:80% 12% 5%;background:#06130ed9;filter:blur(12px);border-radius:50%}
-.bound {position:absolute;top:7%;left:18%;width:34%;aspect-ratio:1055/1491;transform:perspective(650px) rotateY(-17deg) rotateZ(-7deg);border-radius:3px;background:#15130f;box-shadow:2px 2px #aa976a,4px 5px #ccbfa4,6px 6px #897b61,8px 8px #cabd9f,10px 10px #1f201a,12px 16px 15px #06120b88}
-.bound img,.spread img {display:block;width:100%;height:100%;border-radius:inherit}
-.bound::after {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#1118,transparent 3%,#ffe4ab40 4%,#120d084f 5%,transparent 8%,transparent 97%,#fff2)}
-.spread {position:relative;display:flex;aspect-ratio:1.4;background:#312d20;padding:3px 4px 5px;gap:2px;border-radius:5px;transform:perspective(850px) rotateX(12deg) rotateZ(2deg);box-shadow:1px 2px #e1d2b8,2px 4px #9f927b,3px 6px #e8dbc2,4px 8px #494434,5px 13px 15px #17251944}
-.spread>div {width:50%;position:relative;overflow:hidden;border-radius:2px}
-.spread>div::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 81%,#43352244)}
-.spread>div+div::after {background:linear-gradient(90deg,#43352255,transparent 18%)}
-.spread::after {content:"";position:absolute;width:4%;top:4%;bottom:4%;left:48%;background:repeating-linear-gradient(165deg,transparent 0 7px,#302e28 7px 9px,#d7c99e 9px 10px,transparent 10px 15px);border-radius:4px}
-.book-scene .spread {position:absolute;right:4%;width:58%;bottom:13%;transform:perspective(520px) rotateY(-18deg) rotateX(17deg) rotateZ(8deg)}
 .collection-hero .buy {width:min(100%,355px);font-size:15px;min-height:50px;text-transform:uppercase;letter-spacing:.02em;margin:auto}
 .security {display:flex;align-items:center;justify-content:center;gap:5px;margin:9px 0 0;color:#e2e7da;font-size:12px}
 .security svg {width:14px;height:14px}
@@ -57,4 +46,54 @@ main .story,.material-real {background:#fffdf9}
 .sample-spread a {display:block;height:100%;cursor:zoom-in}
 .spread::after,.spread>div::after {pointer-events:none}
 .collection-hero .lead {font-weight:400}
-.book-scene {left:-3%}
+
+@font-face {
+  font-family:"Plus Jakarta Sans";
+  src:url("assets/fonts/jakarta-latin.woff2") format("woff2");
+  font-weight:300 800;
+  font-style:normal;
+  font-display:swap;
+}
+body,body * {font-family:"Plus Jakarta Sans",sans-serif !important}
+.collection-hero #title {font-size:clamp(28px,7.5vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.035em}
+.collection-hero em {font-style:normal;font-weight:inherit}
+.collection-hero .lead {font-weight:500;line-height:1.5}
+.chapter h2,.material-real h2,.story h2,main #feedback-title,.closing h2 {font-size:clamp(23px,5.5vw,29px);font-weight:750;line-height:1.15;letter-spacing:-.03em}
+.book-scene {position:relative;width:min(100%,500px);aspect-ratio:1.5;margin:12px auto}
+
+.book-scene img,.sample-spread img {display:block;width:100%;height:auto}
+.sample-spread {width:min(100%,500px);margin:14px auto 10px}
+.sample-spread img {border-radius:14px}
+.team-card {background:#103b30;box-shadow:0 14px 32px -14px #132d2266;border-color:#56735f}
+.team-card .team-wa,.team-card .team-mail {text-decoration:none}
+.team-wa {background:#f4f4e8;color:#16392b;border:1px solid #d6cbab;font-weight:700;transition:background .18s}
+.team-wa:hover {background:#e3e7d4}
+.team-mail:hover {color:#f1dcab}
+.plan-body {text-align:center;padding:12px clamp(12px,3vw,20px)}
+.plan-card .plan-head {padding:7px 10px;font-size:13px;letter-spacing:.06em;font-weight:800}
+.plan-body .bonus-badge {background:#fbf4de;color:#493b1b;border:1px solid #cdb779;font-size:12px;letter-spacing:.055em;font-weight:700;margin:0 auto 9px}
+.plan-card #offer-title {font-size:clamp(21px,5.6vw,26px);font-weight:800;line-height:1.15;margin:0 auto 5px}
+.plan-book {max-width:425px;margin:auto;grid-template-columns:clamp(58px,17vw,85px) minmax(0,1fr);gap:14px;text-align:left}
+.plan-book .included-list li {font-size:14px;line-height:1.4}
+.plan-extras li {padding:6px 12px;text-align:left;grid-template-columns:32px minmax(0,1fr) auto}
+.plan-extras li img,.plan-extras small {grid-row:auto;grid-column:auto}
+.plan-extras small {font-size:12px}
+.plan-payment .prices strong {font-weight:800;font-size:clamp(34px,9vw,40px);letter-spacing:-.045em}
+.plan-payment .buy {border-radius:12px;font-weight:800;box-shadow:0 3px 0 #087435}
+.plan-payment .buy:active {transform:translateY(1px)}
+.real-gallery,#feedback-gallery,.reader-screen {scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:1px}
+main .real-photo {flex-basis:clamp(210px,78vw,310px);scroll-snap-align:start}
+main .real-photo a {background:#f5f2ea;overflow:hidden;aspect-ratio:4/5}
+main .real-photo img {object-fit:contain}
+#feedback-gallery .gallery-group img {scroll-snap-align:start;object-fit:contain}
+#feedback-gallery .gallery-track {animation:none}
+.reader-screen {overflow:auto hidden;aspect-ratio:244/345}
+.reader-screen .reader-pages {display:flex;animation:none}
+.reader-screen .reader-pages img {flex:0 0 100%;min-width:0;scroll-snap-align:start;object-fit:contain}
+.reader-device .reader-toggle {display:grid;place-items:center;position:absolute;right:8px;bottom:8px;width:44px;height:44px;background:transparent;border:0}
+.reader-device[data-paused] .reader-toggle .pause-symbol {display:none}
+.reader-device[data-paused] .reader-toggle .play-symbol {display:block}
+.reader-device .gallery-controls {position:absolute;top:100%;left:0;right:0}
+.reader-device {margin-bottom:44px}
+@media(max-width:767px){.collection-hero #title {font-size:clamp(28px,7.5vw,32px)}}
+@media(prefers-reduced-motion:reduce){.book-scene,.buy::after {animation:none!important}.team-wa {transition:none}}
