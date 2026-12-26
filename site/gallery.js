@@ -33,7 +33,7 @@
     const slides = [...parent.children];
     const device = track.closest(".reader-device");
     const position = device ? document.createElement("span") : null;
-    const pixelsPerSecond = 80;
+    const pixelsPerSecond = 65;
     let active = -1, visible = false, paused = false, touching = false;
     let pointer = null, dragging = false, suppressClick = false;
     let startX, startLeft, frame, timer, settle, offsets = [], cycle = 0;
